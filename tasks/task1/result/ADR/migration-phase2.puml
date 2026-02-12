@@ -1,0 +1,54 @@
+@startuml migration-phase2
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Архитектура после этапа 2: GraphQL Federation (Node.js, ACL, миграция типов)
+
+LAYOUT_WITH_LEGEND()
+
+System_Boundary(hotelio, "Hotelio после этапа 2 миграции") {
+
+  Container(frontend, "Frontend", "React", "Веб-клиент")
+  Container(mobile, "Mobile App", "Java/React Native", "Мобильный клиент")
+
+  Container(api_gateway, "API Gateway", "Kong / nginx", "Маршрутизация, аутентификация")
+
+  ' GraphQL Federation на Node.js
+  Container(federation, "GraphQL Federation", "Node.js, Apollo", "Единая схема. ACL на поле/запросе.\nМиграция типов из монолита в subgraph'ы.\nОптимальная загрузка по отелям (DataLoader/batching).")
+
+  ' Subgraph'ы: Booking уже микросервис, остальное пока в монолите или частично вынесено
+  Container(booking_subgraph, "Booking Subgraph", "Node.js", "Типы/поля бронирований.\nРезолверы → Booking Service.")
+  Container(monolith_subgraph, "Monolith Subgraph", "Node.js", "Типы/поля: User, Hotel, Promo, Review.\nРезолверы → Monolith или будущие сервисы.")
+
+  Container(booking_svc, "Booking Service", "Go", "gRPC + Kafka. Своя БД.")
+  Container(monolith, "Monolith", "Spring Boot", "User, Hotel, Promo, Review. gRPC для Booking.")
+
+  Container(kafka, "Message Broker", "Kafka", "BookingCreated и др.")
+
+  ComponentDb(booking_db, "Booking DB", "PostgreSQL", "Бронирования")
+  ComponentDb(monolith_db, "Monolith DB", "PostgreSQL", "Users, hotels, promos, reviews")
+
+  ' Клиенты идут только в GraphQL
+  Rel(frontend, api_gateway, "GraphQL")
+  Rel(mobile, api_gateway, "GraphQL")
+  Rel(api_gateway, federation, "GraphQL")
+
+  ' Federation собирает subgraph'ы
+  Rel(federation, booking_subgraph, "subgraph")
+  Rel(federation, monolith_subgraph, "subgraph")
+
+  Rel(booking_subgraph, booking_svc, "gRPC / HTTP")
+  Rel(monolith_subgraph, monolith, "gRPC / REST")
+
+  Rel(booking_svc, booking_db, "Reads/Writes")
+  Rel(monolith, monolith_db, "Reads/Writes")
+
+  Rel(booking_svc, monolith, "gRPC\nвалидации")
+  Rel(booking_svc, kafka, "publishes")
+  Rel(kafka, monolith, "consumes")
+}
+
+Person(user, "Пользователь", "Клиент приложения")
+Rel(user, frontend, "Uses")
+Rel(user, mobile, "Uses")
+
+@enduml

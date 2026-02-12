@@ -1,0 +1,70 @@
+@startuml
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+LAYOUT_WITH_LEGEND()
+
+System_Boundary(hotelio, "Hotelio Microservices") {
+
+  Container(frontend, "Frontend", "React", "Фронтенд Hotelio")
+
+  Container(mobile, "MobileApp", "Java", "Мобильное приложение Hotelio")
+
+  Container(api_gateway, "Api Gateway (replicated)", "Kong", "аутентификация")
+  Container(graph_ql, "Federation (replicated)", "Apollo Federation", "авторизация")
+
+
+
+  Container(booking, "Booking", "Node", "Сервис бронирования")
+  Container(hotel, "Hotel", "Node", "Сервис отеля")
+  Container(promo, "Promo", "Node", "Сервис промокода")
+  Container(review, "Review", "Node", "Сервис отзыва")
+  Container(users_list, "Users", "Node", "Сервис пользователя")
+  Container(message_broker, "Message Broker", "Kafka", "Очередь событий: booking.created")
+
+  ' DB
+  'ComponentDb(postgres, "Monolith DB", "PostgreSQL", "Stores users, hotels, bookings, reviews, promos")
+
+  ComponentDb(booking_postgres, "Booking DB", "PostgreSQL", "Хранит бронирования")
+  ComponentDb(hotel_postgres, "Hotel DB", "PostgreSQL", "Хранит отели")
+  ComponentDb(promo_postgres, "Promo DB", "PostgreSQL", "Хранит промо-коды")
+  ComponentDb(review_postgres, "Review DB", "PostgreSQL", "Хранит отзывы")
+  ComponentDb(user_postgres, "User DB", "PostgreSQL", "Хранит пользователей")
+
+
+    Rel(frontend, api_gateway, "GraphQL")
+    Rel(mobile, api_gateway, "GraphQL")
+
+    Rel(api_gateway, graph_ql, "GraphQL")
+
+    Rel(graph_ql, booking, "GraphQL")
+    Rel(graph_ql, users_list, "GraphQL")
+    Rel(graph_ql, hotel, "GraphQL")
+    Rel(graph_ql, promo, "GraphQL")
+    Rel(graph_ql, review, "GraphQL")
+
+    Rel(booking, booking_postgres, "Reads/Writes")
+    Rel(users_list, user_postgres, "Reads/Writes")
+    Rel(hotel, hotel_postgres, "Reads/Writes")
+    Rel(promo, promo_postgres, "Reads/Writes")
+    Rel(review, review_postgres, "Reads/Writes")
+
+    Rel(promo, users_list, "uses")
+
+    Rel(booking, users_list, "uses")
+    Rel(booking, hotel, "uses")
+    Rel(booking, promo, "uses")
+    Rel(booking, review, "uses")
+
+    Rel(booking, message_broker, "publishes BookingCreated")
+    Rel(message_broker, hotel, "BookingCreated")
+    Rel(message_broker, promo, "BookingCreated")
+  '}
+}
+
+Person(user, "User", "Interacts with frontend")
+Rel(user, frontend, "Uses")
+Rel(user, mobile, "Uses")
+'Rel(user, promoController, "Uses")
+'Rel(user, reviewController, "Uses")
+'Rel(user, userController, "Uses")
+@enduml

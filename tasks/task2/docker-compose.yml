@@ -3,7 +3,7 @@ version: "3.8"
 services:
   monolith:
     build:
-      context: ../monolith
+      context: ../../hotelio-monolith
       dockerfile: Dockerfile
     container_name: hotelio-monolith
     ports:
@@ -14,8 +14,13 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://monolith-db:5432/hotelio
       SPRING_DATASOURCE_USERNAME: hotelio
       SPRING_DATASOURCE_PASSWORD: hotelio
-      BOOKING_SERVICE_EXTERNAL_HOST: booking-service
-      BOOKING_SERVICE_EXTERNAL_PORT: 9090
+      BOOKING_SERVICE_GRPC_HOST: booking-service
+      BOOKING_SERVICE_GRPC_PORT: "9091"
+    depends_on:
+      monolith-db:
+        condition: service_healthy
+      booking-service:
+        condition: service_started
 
   monolith-db:
     image: postgres:15
@@ -30,6 +35,12 @@ services:
       - monolith-db-data:/var/lib/postgresql/data
     networks:
       - hotelio-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hotelio -d hotelio"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
 
   kafka:
     image: confluentinc/cp-kafka:7.2.1
@@ -40,8 +51,17 @@ services:
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    depends_on:
+      zookeeper:
+        condition: service_started
     networks:
       - hotelio-net
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:9092 || exit 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 5
+      start_period: 15s
   zookeeper:
     image: confluentinc/cp-zookeeper:7.2.1
     ports:
@@ -52,9 +72,90 @@ services:
     networks:
       - hotelio-net
 
+  booking-service:
+    build:
+      context: ../../booking-service
+      dockerfile: Dockerfile
+    container_name: hotelio-booking-service
+    ports:
+      - "9091:9091"
+    environment:
+      GRPC_PORT: "9091"
+      MONOLITH_BASE_URL: "http://monolith:8080"
+      DATABASE_URL: "postgres://booking:booking@booking-db:5432/booking?sslmode=disable"
+      KAFKA_BROKERS: "kafka:9092"
+      KAFKA_BOOKING_TOPIC: "booking-events"
+    depends_on:
+      booking-db:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - hotelio-net
+
+  booking-history-service:
+    build:
+      context: ../../booking-history-service
+      dockerfile: Dockerfile
+    container_name: hotelio-booking-history-service
+    environment:
+      DATABASE_URL: "postgres://history:history@history-db:5432/history?sslmode=disable"
+      KAFKA_BROKERS: "kafka:9092"
+      KAFKA_BOOKING_TOPIC: "booking-events"
+      KAFKA_CONSUMER_GROUP: "booking-history-service"
+    depends_on:
+      history-db:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - hotelio-net
+
+  booking-db:
+    image: postgres:15
+    container_name: booking-db
+    environment:
+      POSTGRES_USER: booking
+      POSTGRES_PASSWORD: booking
+      POSTGRES_DB: booking
+    ports:
+      - "5433:5432"
+    volumes:
+      - booking-db-data:/var/lib/postgresql/data
+    networks:
+      - hotelio-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U booking -d booking"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  history-db:
+    image: postgres:15
+    container_name: history-db
+    environment:
+      POSTGRES_USER: history
+      POSTGRES_PASSWORD: history
+      POSTGRES_DB: history
+    ports:
+      - "5434:5432"
+    volumes:
+      - history-db-data:/var/lib/postgresql/data
+    networks:
+      - hotelio-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U history -d history"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
 volumes:
   monolith-db-data:
+  booking-db-data:
+  history-db-data:
 
 networks:
   hotelio-net:
-    external: true
+    driver: bridge

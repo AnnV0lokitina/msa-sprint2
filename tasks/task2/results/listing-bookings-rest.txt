@@ -1,0 +1,8 @@
+# Листинг бронирований через REST API монолита
+# GET http://localhost:8084/api/bookings
+# (монолит отдаёт данные из своей БД: список из booking + ответы от gRPC ListBookings не используется для GET — монолит читает свой репозиторий)
+
+[{"id":9,"userId":"test-user-2","hotelId":"test-hotel-1","promoCode":"TESTCODE1","discountPercent":10.0,"price":90.0,"createdAt":"2026-02-12T18:19:00.023540Z"},{"id":10,"userId":"test-user-3","hotelId":"test-hotel-1","promoCode":null,"discountPercent":0.0,"price":80.0,"createdAt":"2026-02-12T18:19:00.023540Z"},{"id":11,"userId":"test-user-3","hotelId":"test-hotel-1","promoCode":null,"discountPercent":0.0,"price":80.0,"createdAt":"2026-02-12T18:19:00Z"},{"id":12,"userId":"test-user-2","hotelId":"test-hotel-1","promoCode":"TESTCODE1","discountPercent":10.0,"price":90.0,"createdAt":"2026-02-12T18:19:00Z"}]
+
+# Формат: JSON-массив объектов Booking (id, userId, hotelId, promoCode, discountPercent, price, createdAt).
+# Опциональный параметр: ?userId=... — фильтр по пользователю.

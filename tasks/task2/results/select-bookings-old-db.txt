@@ -1,0 +1,14 @@
+-- Старая система: БД монолита (hotelio), таблица booking
+-- Контейнер: hotelio-db, БД: hotelio, пользователь: hotelio
+-- Выполнено: SELECT * FROM booking ORDER BY id;
+
+ id |   user_id   |   hotel_id   | promo_code | discount_percent | price |          created_at
+----+-------------+--------------+------------+------------------+-------+------------------------------
+  9 | test-user-2 | test-hotel-1 | TESTCODE1  |               10 |    90 | 2026-02-12 18:19:00.02354+00
+ 10 | test-user-3 | test-hotel-1 |            |                0 |    80 | 2026-02-12 18:19:00.02354+00
+ 11 | test-user-3 | test-hotel-1 |            |                0 |    80 | 2026-02-12 18:19:00+00
+ 12 | test-user-2 | test-hotel-1 | TESTCODE1  |               10 |    90 | 2026-02-12 18:19:00+00
+(4 rows)
+
+-- Схема: id BIGSERIAL, user_id, hotel_id, promo_code, discount_percent, price, created_at
+-- Монолит сохраняет сюда бронирования после успешного ответа от Booking Service (gRPC).

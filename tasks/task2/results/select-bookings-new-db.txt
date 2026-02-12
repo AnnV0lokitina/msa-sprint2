@@ -1,0 +1,14 @@
+-- Новая система: БД микросервиса booking-service, таблица bookings
+-- Контейнер: booking-db, БД: booking, пользователь: booking
+-- Выполнено: SELECT * FROM bookings ORDER BY created_at;
+
+                  id                  |   user_id   |   hotel_id   | promo_code | discount_percent | price |          created_at
+--------------------------------------+-------------+--------------+------------+------------------+-------+-------------------------------
+ 03601392-4659-4608-8850-94f039c78801 | test-user-3 | test-hotel-1 |            |                0 |    80 | 2026-02-12 18:12:22.190537+00
+ 952acb21-7dd9-4a30-808f-829d64b4e6e5 | test-user-2 | test-hotel-1 | TESTCODE1  |               10 |    90 | 2026-02-12 18:12:22.293167+00
+ f2e0e990-3dcf-4658-8f28-7709eadfb3b3 | test-user-3 | test-hotel-1 |            |                0 |    80 | 2026-02-12 18:19:00.236185+00
+ 85618ce4-e520-408e-8c63-61d40c2577b7 | test-user-2 | test-hotel-1 | TESTCODE1  |               10 |    90 | 2026-02-12 18:19:00.262432+00
+(4 rows)
+
+-- Схема: id VARCHAR(36) UUID, user_id, hotel_id, promo_code, discount_percent, price, created_at TIMESTAMPTZ
+-- Источник правды для новых бронирований: создаётся в Booking Service при gRPC CreateBooking.

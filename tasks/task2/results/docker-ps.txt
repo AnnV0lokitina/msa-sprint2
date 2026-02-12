@@ -1,0 +1,23 @@
+# Лог docker ps — стек task2 (Hotelio + Booking Service + History)
+# Дата: 2026-02-12
+
+## docker compose ps (проект task2)
+
+NAME                              IMAGE                             COMMAND                  SERVICE                   STATUS                     PORTS
+booking-db                        postgres:15                       "docker-entrypoint.s…"   booking-db                Up (healthy)                0.0.0.0:5433->5432/tcp
+history-db                        postgres:15                       "docker-entrypoint.s…"   history-db                Up (healthy)                0.0.0.0:5434->5432/tcp
+hotelio-booking-history-service   task2-booking-history-service     "./booking-history-s…"   booking-history-service   Up
+hotelio-booking-service           task2-booking-service             "./booking-service"      booking-service           Up                          0.0.0.0:9091->9091/tcp
+hotelio-db                        postgres:15                       "docker-entrypoint.s…"   monolith-db               Up (healthy)                0.0.0.0:5432->5432/tcp
+hotelio-monolith                  task2-monolith                    "java -jar app.jar"      monolith                  Up                          0.0.0.0:8084->8080/tcp
+task2-kafka-1                     confluentinc/cp-kafka:7.2.1       ...                      kafka                     Exited (1)
+task2-zookeeper-1                 confluentinc/cp-zookeeper:7.2.1   ...                      zookeeper                 Up                          0.0.0.0:2181->2181/tcp
+
+## Порты
+
+- Монолит (REST API):     localhost:8084 → 8080
+- БД монолита (hotelio):  localhost:5432
+- БД booking-service:    localhost:5433
+- БД history:            localhost:5434
+- gRPC booking-service:  localhost:9091
+- Kafka:                 9092 (внутри сети), Zookeeper 2181

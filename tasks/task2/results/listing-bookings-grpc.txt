@@ -1,0 +1,39 @@
+# Листинг бронирований через gRPC микросервиса Booking Service
+# Сервис: booking.BookingService, метод ListBookings(BookingListRequest) -> BookingListResponse
+
+## Команда (grpcurl, в сети task2_hotelio-net):
+# docker run --rm --network task2_hotelio-net fullstorydev/grpcurl:latest -plaintext \
+#   -d '{"user_id": ""}' \
+#   hotelio-booking-service:9091 \
+#   booking.BookingService/ListBookings
+
+## Альтернатива (все бронирования — пустой user_id или без фильтра):
+# -d '{}'  или  -d '{"user_id": ""}'
+
+## Пример ответа (по proto BookingListResponse):
+# {
+#   "bookings": [
+#     {
+#       "id": "f2e0e990-3dcf-4658-8f28-7709eadfb3b3",
+#       "userId": "test-user-3",
+#       "hotelId": "test-hotel-1",
+#       "promoCode": "",
+#       "discountPercent": 0,
+#       "price": 80,
+#       "createdAt": "2026-02-12T18:19:00.236185Z"
+#     },
+#     {
+#       "id": "85618ce4-e520-408e-8c63-61d40c2577b7",
+#       "userId": "test-user-2",
+#       "hotelId": "test-hotel-1",
+#       "promoCode": "TESTCODE1",
+#       "discountPercent": 10,
+#       "price": 90,
+#       "createdAt": "2026-02-12T18:19:00.262432Z"
+#     }
+#   ]
+# }
+
+## Фактический вывод (после прогона тестов, ListBookings без фильтра):
+# Данные читаются из БД booking-service (таблица bookings). Формат полей совпадает с proto:
+# id (UUID), user_id, hotel_id, promo_code, discount_percent, price, created_at (ISO-8601).

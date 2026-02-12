@@ -1,0 +1,44 @@
+@startuml migration-phase1
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Архитектура после этапа 1: Booking Service + Kafka + gRPC
+
+LAYOUT_WITH_LEGEND()
+
+System_Boundary(hotelio, "Hotelio после этапа 1 миграции") {
+
+  Container(frontend, "Frontend", "React", "Веб-клиент")
+  Container(mobile, "Mobile App", "Java/React Native", "Мобильный клиент")
+
+  ' Первый выделенный микросервис
+  Container(booking_svc, "Booking Service", "Go", "Создание/получение бронирований.\nСвоя БД. Валидации через gRPC к монолиту.")
+
+  ' Монолит ещё содержит остальные домены
+  Container(monolith, "Monolith", "Spring Boot", "User, Hotel, Promo, Review.\nREST для клиентов, gRPC для Booking Service.")
+
+  Container(kafka, "Message Broker", "Kafka", "События: BookingCreated.\nПубликация из Booking, потребление монолитом/другими.")
+
+  ComponentDb(booking_db, "Booking DB", "PostgreSQL", "Хранит бронирования")
+  ComponentDb(monolith_db, "Monolith DB", "PostgreSQL", "Users, hotels, promos, reviews")
+
+  ' Клиенты: бронирования — в Booking Service, остальное — в монолит
+  Rel(frontend, booking_svc, "REST/HTTP\nбронирования")
+  Rel(frontend, monolith, "REST\nотели, пользователи, промо, отзывы")
+  Rel(mobile, booking_svc, "REST/HTTP\nбронирования")
+  Rel(mobile, monolith, "REST\nотели, пользователи, промо, отзывы")
+
+  ' Межсервисное взаимодействие — gRPC
+  Rel(booking_svc, monolith, "gRPC\nвалидации user, hotel, promo, review")
+
+  Rel(booking_svc, booking_db, "Reads/Writes")
+  Rel(monolith, monolith_db, "Reads/Writes")
+
+  Rel(booking_svc, kafka, "publishes\nBookingCreated")
+  Rel(kafka, monolith, "consumes\nBookingCreated")
+}
+
+Person(user, "Пользователь", "Клиент приложения")
+Rel(user, frontend, "Uses")
+Rel(user, mobile, "Uses")
+
+@enduml

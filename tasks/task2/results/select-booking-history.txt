@@ -1,0 +1,22 @@
+-- Исторические данные о бронированиях: БД booking-history-service
+-- Контейнер: history-db, БД: history, пользователь: history
+-- Таблица: booking_events (события из Kafka топика booking-events)
+
+SELECT * FROM booking_events ORDER BY id;
+
+ id |              booking_id              |   user_id   |   hotel_id   | promo_code | price |       created_at       |          consumed_at          
+----+--------------------------------------+-------------+--------------+------------+-------+------------------------+-------------------------------
+  1 | 8ff98180-fab9-46c0-b44d-8fddcf8995f8 | test-user-3 | test-hotel-1 |            |    80 | 2026-02-12 19:11:43+00 | 2026-02-12 19:11:43.909531+00
+  2 | 26cd75a1-cac4-466c-827c-a87053c8ddeb | test-user-2 | test-hotel-1 | TESTCODE1  |    90 | 2026-02-12 19:11:43+00 | 2026-02-12 19:11:43.966684+00
+(2 rows)
+
+-- Агрегаты (после обработки событий):
+-- stats_by_user, stats_by_hotel, stats_by_day — в данном прогоне пусты (0 rows),
+-- т.к. consumer мог не успеть обработать события или топик создан после части бронирований.
+
+-- Схема booking_events:
+-- id BIGSERIAL, booking_id VARCHAR(36), user_id, hotel_id, promo_code, price, created_at, consumed_at
+
+-- Схема stats_by_user:   user_id PK, total_bookings, total_amount, updated_at
+-- Схема stats_by_hotel:  hotel_id PK, total_bookings, total_amount, updated_at
+-- Схема stats_by_day:    day PK, total_bookings, total_amount, updated_at
