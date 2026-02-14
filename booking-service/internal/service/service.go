@@ -60,11 +60,15 @@ func (s *Service) CreateBooking(ctx context.Context, userID, hotelID, promoCode 
 	}
 	s.log.Debug("price", "base", basePrice, "discount", discount, "final", finalPrice)
 
+	var promoCodePtr *string
+	if promoCode != "" {
+		promoCodePtr = &promoCode
+	}
 	b := &model.Booking{
 		ID:              uuid.New().String(),
 		UserID:          userID,
 		HotelID:         hotelID,
-		PromoCode:       promoCode,
+		PromoCode:       promoCodePtr,
 		DiscountPercent: discount,
 		Price:           finalPrice,
 		CreatedAt:       time.Now().UTC(),

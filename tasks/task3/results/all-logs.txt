@@ -1,0 +1,792 @@
+time="2026-02-14T19:18:38+03:00" level=warning msg="/home/anna/projects/msa-sprint2/tasks/task3/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+hotel-subgraph-1  | Enabling inline tracing for this subgraph. To disable, use ApolloServerPluginInlineTraceDisabled.
+hotel-subgraph-1  | ✅ Hotel subgraph ready at http://localhost:4002/
+hotel-subgraph-1  |    Hotel monolith API: http://monolith:8080/api/hotels
+task3-booking-db  | The files belonging to this database system will be owned by user "postgres".
+task3-booking-db  | This user must also own the server process.
+task3-booking-db  | 
+task3-booking-db  | The database cluster will be initialized with locale "en_US.utf8".
+task3-booking-db  | The default database encoding has accordingly been set to "UTF8".
+task3-booking-db  | The default text search configuration will be set to "english".
+task3-booking-db  | 
+task3-booking-db  | Data page checksums are disabled.
+task3-booking-db  | 
+task3-booking-db  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+task3-booking-db  | creating subdirectories ... ok
+task3-booking-db  | selecting dynamic shared memory implementation ... posix
+task3-booking-db  | selecting default max_connections ... 100
+task3-booking-db  | selecting default shared_buffers ... 128MB
+task3-booking-db  | selecting default time zone ... Etc/UTC
+task3-booking-db  | creating configuration files ... ok
+task3-booking-db  | running bootstrap script ... ok
+task3-booking-db  | performing post-bootstrap initialization ... ok
+task3-booking-db  | syncing data to disk ... ok
+task3-booking-db  | 
+task3-booking-db  | 
+task3-booking-db  | initdb: warning: enabling "trust" authentication for local connections
+task3-booking-db  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+task3-booking-db  | Success. You can now start the database server using:
+task3-booking-db  | 
+task3-booking-db  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+task3-booking-db  | 
+task3-booking-db  | waiting for server to start....2026-02-14 13:56:45.419 UTC [48] LOG:  starting PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+task3-booking-db  | 2026-02-14 13:56:45.420 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+task3-booking-db  | 2026-02-14 13:56:45.422 UTC [51] LOG:  database system was shut down at 2026-02-14 13:56:45 UTC
+task3-booking-db  | 2026-02-14 13:56:45.425 UTC [48] LOG:  database system is ready to accept connections
+task3-booking-db  |  done
+task3-booking-db  | server started
+task3-booking-db  | CREATE DATABASE
+task3-booking-db  | 
+task3-booking-db  | 
+task3-booking-db  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+task3-booking-db  | 
+task3-booking-db  | 2026-02-14 13:56:45.603 UTC [48] LOG:  received fast shutdown request
+task3-booking-db  | waiting for server to shut down....2026-02-14 13:56:45.603 UTC [48] LOG:  aborting any active transactions
+task3-booking-db  | 2026-02-14 13:56:45.605 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+task3-booking-db  | 2026-02-14 13:56:45.605 UTC [49] LOG:  shutting down
+task3-booking-db  | 2026-02-14 13:56:45.606 UTC [49] LOG:  checkpoint starting: shutdown immediate
+task3-booking-db  | 2026-02-14 13:56:45.627 UTC [49] LOG:  checkpoint complete: wrote 922 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.012 s, sync=0.008 s, total=0.022 s; sync files=301, longest=0.002 s, average=0.001 s; distance=4239 kB, estimate=4239 kB
+task3-booking-db  | 2026-02-14 13:56:45.631 UTC [48] LOG:  database system is shut down
+task3-booking-db  |  done
+task3-booking-db  | server stopped
+task3-booking-db  | 
+task3-booking-db  | PostgreSQL init process complete; ready for start up.
+task3-booking-db  | 
+task3-booking-db  | 2026-02-14 13:56:45.717 UTC [1] LOG:  starting PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+task3-booking-db  | 2026-02-14 13:56:45.717 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+task3-booking-db  | 2026-02-14 13:56:45.717 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+task3-booking-db  | 2026-02-14 13:56:45.718 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+task3-booking-db  | 2026-02-14 13:56:45.720 UTC [64] LOG:  database system was shut down at 2026-02-14 13:56:45 UTC
+task3-booking-db  | 2026-02-14 13:56:45.723 UTC [1] LOG:  database system is ready to accept connections
+task3-booking-db  | 2026-02-14 14:01:45.790 UTC [62] LOG:  checkpoint starting: time
+task3-booking-db  | 2026-02-14 14:01:54.621 UTC [62] LOG:  checkpoint complete: wrote 91 buffers (0.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=8.823 s, sync=0.004 s, total=8.831 s; sync files=53, longest=0.002 s, average=0.001 s; distance=425 kB, estimate=425 kB
+task3-booking-db  | 2026-02-14 15:46:47.402 UTC [62] LOG:  checkpoint starting: time
+task3-booking-db  | 2026-02-14 15:46:47.908 UTC [62] LOG:  checkpoint complete: wrote 5 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.502 s, sync=0.002 s, total=0.507 s; sync files=4, longest=0.001 s, average=0.001 s; distance=8 kB, estimate=383 kB
+task3-booking-db  | 2026-02-14 16:06:48.237 UTC [62] LOG:  checkpoint starting: time
+task3-booking-db  | 2026-02-14 16:06:49.543 UTC [62] LOG:  checkpoint complete: wrote 14 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.303 s, sync=0.001 s, total=1.307 s; sync files=8, longest=0.001 s, average=0.001 s; distance=1 kB, estimate=345 kB
+promocode-subgraph-1  | Enabling inline tracing for this subgraph. To disable, use ApolloServerPluginInlineTraceDisabled.
+promocode-subgraph-1  | ✅ Promocode subgraph ready at http://localhost:4003/
+promocode-subgraph-1  |    Monolith promos API: http://monolith:8080/api/promos
+task3-booking-service  | {"time":"2026-02-14T16:04:46.061525218Z","level":"INFO","msg":"grpc server listening","port":"9091"}
+task3-hotelio-monolith  | 
+booking-subgraph-1      | Enabling inline tracing for this subgraph. To disable, use ApolloServerPluginInlineTraceDisabled.
+booking-subgraph-1      | ✅ Booking subgraph ready at http://localhost:4001/
+booking-subgraph-1      |    gRPC booking-service: booking-service:9091
+task3-hotelio-monolith  |   .   ____          _            __ _ _
+task3-hotelio-monolith  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+task3-hotelio-monolith  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+task3-hotelio-monolith  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+task3-hotelio-monolith  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+task3-hotelio-monolith  |  =========|_|==============|___/=/_/_/_/
+task3-hotelio-monolith  |  :: Spring Boot ::                (v3.2.5)
+task3-hotelio-monolith  | 
+task3-hotelio-monolith  | 2026-02-14T15:41:55.733Z  INFO 1 --- [           main] c.hotelio.monolith.MonolithApplication   : Starting MonolithApplication v1.0.0 using Java 17.0.18 with PID 1 (/app/app.jar started by root in /app)
+task3-hotelio-monolith  | 2026-02-14T15:41:55.743Z  INFO 1 --- [           main] c.hotelio.monolith.MonolithApplication   : No active profile set, falling back to 1 default profile: "default"
+task3-hotelio-monolith  | 2026-02-14T15:41:56.479Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+task3-hotelio-monolith  | 2026-02-14T15:41:56.548Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 63 ms. Found 5 JPA repository interfaces.
+task3-hotelio-monolith  | 2026-02-14T15:41:56.998Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+task3-hotelio-monolith  | 2026-02-14T15:41:57.008Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+task3-hotelio-monolith  | 2026-02-14T15:41:57.008Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+task3-hotelio-monolith  | 2026-02-14T15:41:57.038Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+task3-hotelio-monolith  | 2026-02-14T15:41:57.039Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1183 ms
+task3-hotelio-monolith  | 2026-02-14T15:41:57.191Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+task3-hotelio-monolith  | 2026-02-14T15:41:57.231Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.4.Final
+task3-hotelio-monolith  | 2026-02-14T15:41:57.258Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+task3-hotelio-monolith  | 2026-02-14T15:41:57.476Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+task3-hotelio-monolith  | 2026-02-14T15:41:57.496Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+task3-hotelio-monolith  | 2026-02-14T15:41:57.619Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@28e94c2
+task3-hotelio-monolith  | 2026-02-14T15:41:57.621Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+task3-hotelio-monolith  | 2026-02-14T15:41:58.263Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+task3-hotelio-monolith  | Hibernate: drop table if exists app_user cascade
+task3-hotelio-monolith  | Hibernate: drop table if exists booking cascade
+task3-hotelio-monolith  | Hibernate: drop table if exists hotel cascade
+task3-hotelio-monolith  | Hibernate: drop table if exists promo_code cascade
+task3-hotelio-monolith  | Hibernate: drop table if exists review cascade
+task3-hotelio-monolith  | Hibernate: create table app_user (active boolean not null, blacklisted boolean not null, city varchar(255), email varchar(255), id varchar(255) not null, name varchar(255), status varchar(255), primary key (id))
+task3-hotelio-monolith  | Hibernate: create table booking (discount_percent float(53), price float(53) not null, created_at timestamp(6) with time zone, id bigserial not null, hotel_id varchar(255), promo_code varchar(255), user_id varchar(255), primary key (id))
+task3-hotelio-monolith  | Hibernate: create table hotel (fully_booked boolean not null, operational boolean not null, rating float(53) not null, description varchar(1000), city varchar(255), id varchar(255) not null, primary key (id))
+task3-hotelio-monolith  | Hibernate: create table promo_code (discount float(53) not null, expired boolean not null, valid_until date, vip_only boolean not null, code varchar(255) not null, description varchar(255), primary key (code))
+task3-hotelio-monolith  | Hibernate: create table review (created_at date, rating integer not null, text varchar(2000), hotel_id varchar(255), id varchar(255) not null, user_id varchar(255), primary key (id))
+task3-hotelio-monolith  | 2026-02-14T15:41:58.303Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+task3-hotelio-monolith  | 2026-02-14T15:41:58.700Z  INFO 1 --- [           main] c.h.monolith.grpc.BookingGrpcClient      : Booking gRPC client connected to localhost:9091
+task3-hotelio-monolith  | 2026-02-14T15:41:58.814Z  WARN 1 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+task3-hotelio-monolith  | 2026-02-14T15:41:59.147Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+task3-hotelio-monolith  | 2026-02-14T15:41:59.156Z  INFO 1 --- [           main] c.hotelio.monolith.MonolithApplication   : Started MonolithApplication in 4.055 seconds (process running for 4.526)
+task3-hotelio-monolith  | ➡️  BookingService beans:
+task3-hotelio-monolith  |     - bookingService: class com.hotelio.monolith.service.DefaultBookingService
+task3-hotelio-monolith  |     - grpcBookingService: class com.hotelio.GrpcBookingService
+task3-hotelio-monolith  | 2026-02-14T16:05:21.429Z  INFO 1 --- [nio-8080-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+task3-hotelio-monolith  | 2026-02-14T16:05:21.429Z  INFO 1 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+task3-hotelio-monolith  | 2026-02-14T16:05:21.430Z  INFO 1 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+task3-hotelio-monolith  | Hibernate: select h1_0.id,h1_0.city,h1_0.description,h1_0.fully_booked,h1_0.operational,h1_0.rating from hotel h1_0 where h1_0.id=?
+task3-hotelio-monolith  | Hibernate: select h1_0.id,h1_0.city,h1_0.description,h1_0.fully_booked,h1_0.operational,h1_0.rating from hotel h1_0 where h1_0.id=?
+task3-hotelio-monolith  | Hibernate: select pc1_0.code,pc1_0.description,pc1_0.discount,pc1_0.expired,pc1_0.valid_until,pc1_0.vip_only from promo_code pc1_0 where pc1_0.code=?
+task3-hotelio-monolith  | Hibernate: select pc1_0.code,pc1_0.description,pc1_0.discount,pc1_0.expired,pc1_0.valid_until,pc1_0.vip_only from promo_code pc1_0 where pc1_0.code=?
+task3-hotelio-monolith  | Hibernate: select h1_0.id,h1_0.city,h1_0.description,h1_0.fully_booked,h1_0.operational,h1_0.rating from hotel h1_0 where h1_0.id=?
+task3-hotelio-monolith  | Hibernate: select h1_0.id,h1_0.city,h1_0.description,h1_0.fully_booked,h1_0.operational,h1_0.rating from hotel h1_0 where h1_0.id=?
+task3-monolith-db       | The files belonging to this database system will be owned by user "postgres".
+task3-monolith-db       | This user must also own the server process.
+task3-monolith-db       | 
+task3-monolith-db       | The database cluster will be initialized with locale "en_US.utf8".
+task3-monolith-db       | The default database encoding has accordingly been set to "UTF8".
+task3-monolith-db       | The default text search configuration will be set to "english".
+task3-monolith-db       | 
+task3-monolith-db       | Data page checksums are disabled.
+task3-monolith-db       | 
+task3-monolith-db       | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+task3-monolith-db       | creating subdirectories ... ok
+task3-monolith-db       | selecting dynamic shared memory implementation ... posix
+task3-monolith-db       | selecting default max_connections ... 100
+task3-monolith-db       | selecting default shared_buffers ... 128MB
+task3-monolith-db       | selecting default time zone ... Etc/UTC
+task3-monolith-db       | creating configuration files ... ok
+task3-monolith-db       | running bootstrap script ... ok
+task3-monolith-db       | performing post-bootstrap initialization ... ok
+task3-monolith-db       | syncing data to disk ... ok
+task3-monolith-db       | 
+task3-monolith-db       | 
+task3-monolith-db       | Success. You can now start the database server using:
+task3-monolith-db       | 
+task3-monolith-db       |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+task3-monolith-db       | 
+task3-monolith-db       | initdb: warning: enabling "trust" authentication for local connections
+task3-monolith-db       | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+task3-monolith-db       | waiting for server to start....2026-02-14 13:56:45.419 UTC [48] LOG:  starting PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+task3-monolith-db       | 2026-02-14 13:56:45.420 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+task3-monolith-db       | 2026-02-14 13:56:45.422 UTC [51] LOG:  database system was shut down at 2026-02-14 13:56:45 UTC
+task3-monolith-db       | 2026-02-14 13:56:45.424 UTC [48] LOG:  database system is ready to accept connections
+kafka-1                 | ===> User
+task3-monolith-db       |  done
+task3-monolith-db       | server started
+kafka-1                 | uid=1000(appuser) gid=1000(appuser) groups=1000(appuser)
+task3-monolith-db       | CREATE DATABASE
+kafka-1                 | ===> Configuring ...
+task3-monolith-db       | 
+task3-monolith-db       | 
+task3-monolith-db       | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+task3-monolith-db       | 
+task3-monolith-db       | 2026-02-14 13:56:45.603 UTC [48] LOG:  received fast shutdown request
+task3-monolith-db       | waiting for server to shut down....2026-02-14 13:56:45.603 UTC [48] LOG:  aborting any active transactions
+task3-monolith-db       | 2026-02-14 13:56:45.604 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+task3-monolith-db       | 2026-02-14 13:56:45.605 UTC [49] LOG:  shutting down
+task3-monolith-db       | 2026-02-14 13:56:45.605 UTC [49] LOG:  checkpoint starting: shutdown immediate
+task3-monolith-db       | 2026-02-14 13:56:45.626 UTC [49] LOG:  checkpoint complete: wrote 922 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.012 s, total=0.022 s; sync files=301, longest=0.005 s, average=0.001 s; distance=4239 kB, estimate=4239 kB
+kafka-1                 | ===> Running preflight checks ... 
+kafka-1                 | ===> Check if /var/lib/kafka/data is writable ...
+kafka-1                 | ===> Check if Zookeeper is healthy ...
+task3-monolith-db       | 2026-02-14 13:56:45.629 UTC [48] LOG:  database system is shut down
+kafka-1                 | SLF4J: Class path contains multiple SLF4J bindings.
+task3-monolith-db       |  done
+kafka-1                 | SLF4J: Found binding in [jar:file:/usr/share/java/cp-base-new/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+apollo-gateway-1        | The `serviceList` option is deprecated and will be removed in a future version of `@apollo/gateway`. Please migrate to its replacement `IntrospectAndCompose`. More information on `IntrospectAndCompose` can be found in the documentation.
+kafka-1                 | SLF4J: Found binding in [jar:file:/usr/share/java/cp-base-new/slf4j-simple-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+apollo-gateway-1        | 🚀 Gateway ready at http://localhost:4000/
+kafka-1                 | SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+kafka-1                 | SLF4J: Actual binding is of type [org.slf4j.impl.Reload4jLoggerFactory]
+kafka-1                 | 0 [main] DEBUG io.confluent.admin.utils.cli.ZookeeperReadyCommand  - Arguments Namespace(zookeeper_connect=zookeeper:2181, timeout=40000). 
+kafka-1                 | 2 [main] DEBUG io.confluent.admin.utils.ClusterStatus  - Check if Zookeeper is ready: zookeeper:2181 
+task3-monolith-db       | server stopped
+task3-monolith-db       | 
+task3-monolith-db       | PostgreSQL init process complete; ready for start up.
+task3-monolith-db       | 
+task3-monolith-db       | 2026-02-14 13:56:45.716 UTC [1] LOG:  starting PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+task3-monolith-db       | 2026-02-14 13:56:45.717 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+task3-monolith-db       | 2026-02-14 13:56:45.717 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+task3-monolith-db       | 2026-02-14 13:56:45.718 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+task3-monolith-db       | 2026-02-14 13:56:45.720 UTC [64] LOG:  database system was shut down at 2026-02-14 13:56:45 UTC
+kafka-1                 | 13 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:zookeeper.version=3.6.3--6401e4ad2087061bc6b9f80dec2d69f2e3c8660a, built on 04/08/2021 16:35 GMT
+zookeeper-1             | ===> User
+zookeeper-1             | uid=1000(appuser) gid=1000(appuser) groups=1000(appuser)
+zookeeper-1             | ===> Configuring ...
+task3-monolith-db       | 2026-02-14 13:56:45.722 UTC [1] LOG:  database system is ready to accept connections
+zookeeper-1             | ===> Running preflight checks ... 
+zookeeper-1             | ===> Check if /var/lib/zookeeper/data is writable ...
+kafka-1                 | 13 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:host.name=99f3d9b9c751
+zookeeper-1             | ===> Check if /var/lib/zookeeper/log is writable ...
+kafka-1                 | 13 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:java.version=11.0.15
+task3-monolith-db       | 2026-02-14 14:01:45.820 UTC [62] LOG:  checkpoint starting: time
+task3-monolith-db       | 2026-02-14 14:01:55.649 UTC [62] LOG:  checkpoint complete: wrote 101 buffers (0.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=9.825 s, sync=0.002 s, total=9.830 s; sync files=69, longest=0.001 s, average=0.001 s; distance=500 kB, estimate=500 kB
+task3-monolith-db       | 2026-02-14 15:46:47.342 UTC [62] LOG:  checkpoint starting: time
+task3-monolith-db       | 2026-02-14 15:46:53.963 UTC [62] LOG:  checkpoint complete: wrote 67 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=6.616 s, sync=0.002 s, total=6.621 s; sync files=58, longest=0.001 s, average=0.001 s; distance=381 kB, estimate=488 kB
+task3-monolith-db       | 2026-02-14 16:11:48.409 UTC [62] LOG:  checkpoint starting: time
+task3-monolith-db       | 2026-02-14 16:11:49.618 UTC [62] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.204 s, sync=0.002 s, total=1.210 s; sync files=8, longest=0.002 s, average=0.001 s; distance=10 kB, estimate=440 kB
+kafka-1                 | 13 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:java.vendor=Azul Systems, Inc.
+kafka-1                 | 13 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:java.home=/usr/lib/jvm/zulu11-ca
+kafka-1                 | 13 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:java.class.path=/usr/share/java/cp-base-new/jolokia-jvm-1.7.1.jar:/usr/share/java/cp-base-new/zstd-jni-1.5.2-1.jar:/usr/share/java/cp-base-new/zookeeper-3.6.3.jar:/usr/share/java/cp-base-new/jackson-datatype-jdk8-2.13.2.jar:/usr/share/java/cp-base-new/jackson-dataformat-yaml-2.13.2.jar:/usr/share/java/cp-base-new/re2j-1.6.jar:/usr/share/java/cp-base-new/snakeyaml-1.30.jar:/usr/share/java/cp-base-new/scala-library-2.13.5.jar:/usr/share/java/cp-base-new/minimal-json-0.9.5.jar:/usr/share/java/cp-base-new/scala-collection-compat_2.13-2.6.0.jar:/usr/share/java/cp-base-new/jopt-simple-5.0.4.jar:/usr/share/java/cp-base-new/common-utils-7.2.1.jar:/usr/share/java/cp-base-new/zookeeper-jute-3.6.3.jar:/usr/share/java/cp-base-new/gson-2.9.0.jar:/usr/share/java/cp-base-new/disk-usage-agent-7.2.1.jar:/usr/share/java/cp-base-new/jackson-module-scala_2.13-2.13.2.jar:/usr/share/java/cp-base-new/kafka_2.13-7.2.1-ccs.jar:/usr/share/java/cp-base-new/lz4-java-1.8.0.jar:/usr/share/java/cp-base-new/kafka-storage-api-7.2.1-ccs.jar:/usr/share/java/cp-base-new/kafka-metadata-7.2.1-ccs.jar:/usr/share/java/cp-base-new/scala-reflect-2.13.5.jar:/usr/share/java/cp-base-new/jolokia-core-1.7.1.jar:/usr/share/java/cp-base-new/slf4j-api-1.7.36.jar:/usr/share/java/cp-base-new/kafka-clients-7.2.1-ccs.jar:/usr/share/java/cp-base-new/scala-logging_2.13-3.9.4.jar:/usr/share/java/cp-base-new/logredactor-metrics-1.0.10.jar:/usr/share/java/cp-base-new/slf4j-reload4j-1.7.36.jar:/usr/share/java/cp-base-new/kafka-storage-7.2.1-ccs.jar:/usr/share/java/cp-base-new/jackson-core-2.13.2.jar:/usr/share/java/cp-base-new/metrics-core-2.2.0.jar:/usr/share/java/cp-base-new/jackson-databind-2.13.2.2.jar:/usr/share/java/cp-base-new/jackson-annotations-2.13.2.jar:/usr/share/java/cp-base-new/jackson-dataformat-csv-2.13.2.jar:/usr/share/java/cp-base-new/jmx_prometheus_javaagent-0.14.0.jar:/usr/share/java/cp-base-new/kafka-raft-7.2.1-ccs.jar:/usr/share/java/cp-base-new/jose4j-0.7.9.jar:/usr/share/java/cp-base-new/snappy-java-1.1.8.4.jar:/usr/share/java/cp-base-new/logredactor-1.0.10.jar:/usr/share/java/cp-base-new/paranamer-2.8.jar:/usr/share/java/cp-base-new/json-simple-1.1.1.jar:/usr/share/java/cp-base-new/commons-cli-1.4.jar:/usr/share/java/cp-base-new/audience-annotations-0.5.0.jar:/usr/share/java/cp-base-new/metrics-core-4.1.12.1.jar:/usr/share/java/cp-base-new/reload4j-1.2.19.jar:/usr/share/java/cp-base-new/argparse4j-0.7.0.jar:/usr/share/java/cp-base-new/scala-java8-compat_2.13-1.0.2.jar:/usr/share/java/cp-base-new/kafka-server-common-7.2.1-ccs.jar:/usr/share/java/cp-base-new/slf4j-simple-1.7.36.jar:/usr/share/java/cp-base-new/utility-belt-7.2.1.jar
+kafka-1                 | 13 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:java.library.path=/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+kafka-1                 | 13 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:java.io.tmpdir=/tmp
+kafka-1                 | 13 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:java.compiler=<NA>
+kafka-1                 | 14 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:os.name=Linux
+kafka-1                 | 14 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:os.arch=amd64
+kafka-1                 | 14 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:os.version=6.17.0-14-generic
+kafka-1                 | 14 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:user.name=appuser
+kafka-1                 | 14 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:user.home=/home/appuser
+kafka-1                 | 14 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:user.dir=/home/appuser
+kafka-1                 | 14 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:os.memory.free=491MB
+kafka-1                 | 14 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:os.memory.max=7980MB
+kafka-1                 | 14 [main] INFO org.apache.zookeeper.ZooKeeper  - Client environment:os.memory.total=500MB
+kafka-1                 | 16 [main] INFO org.apache.zookeeper.ZooKeeper  - Initiating client connection, connectString=zookeeper:2181 sessionTimeout=40000 watcher=io.confluent.admin.utils.ZookeeperConnectionWatcher@396e2f39
+kafka-1                 | 19 [main] INFO org.apache.zookeeper.common.X509Util  - Setting -D jdk.tls.rejectClientInitiatedRenegotiation=true to disable client-initiated TLS renegotiation
+zookeeper-1             | ===> Launching ... 
+zookeeper-1             | ===> Launching zookeeper ... 
+zookeeper-1             | [2026-02-14 13:56:47,675] INFO Reading configuration from: /etc/kafka/zookeeper.properties (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
+zookeeper-1             | [2026-02-14 13:56:47,684] INFO clientPortAddress is 0.0.0.0:2181 (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
+zookeeper-1             | [2026-02-14 13:56:47,684] INFO secureClientPort is not set (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
+zookeeper-1             | [2026-02-14 13:56:47,684] INFO observerMasterPort is not set (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
+zookeeper-1             | [2026-02-14 13:56:47,684] INFO metricsProvider.className is org.apache.zookeeper.metrics.impl.DefaultMetricsProvider (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
+zookeeper-1             | [2026-02-14 13:56:47,686] INFO autopurge.snapRetainCount set to 3 (org.apache.zookeeper.server.DatadirCleanupManager)
+zookeeper-1             | [2026-02-14 13:56:47,686] INFO autopurge.purgeInterval set to 0 (org.apache.zookeeper.server.DatadirCleanupManager)
+zookeeper-1             | [2026-02-14 13:56:47,686] INFO Purge task is not scheduled. (org.apache.zookeeper.server.DatadirCleanupManager)
+zookeeper-1             | [2026-02-14 13:56:47,686] WARN Either no config or no quorum defined in config, running in standalone mode (org.apache.zookeeper.server.quorum.QuorumPeerMain)
+zookeeper-1             | [2026-02-14 13:56:47,687] INFO Log4j 1.2 jmx support not found; jmx disabled. (org.apache.zookeeper.jmx.ManagedUtil)
+zookeeper-1             | [2026-02-14 13:56:47,688] INFO Reading configuration from: /etc/kafka/zookeeper.properties (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
+zookeeper-1             | [2026-02-14 13:56:47,688] INFO clientPortAddress is 0.0.0.0:2181 (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
+zookeeper-1             | [2026-02-14 13:56:47,688] INFO secureClientPort is not set (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
+zookeeper-1             | [2026-02-14 13:56:47,688] INFO observerMasterPort is not set (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
+zookeeper-1             | [2026-02-14 13:56:47,688] INFO metricsProvider.className is org.apache.zookeeper.metrics.impl.DefaultMetricsProvider (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
+zookeeper-1             | [2026-02-14 13:56:47,688] INFO Starting server (org.apache.zookeeper.server.ZooKeeperServerMain)
+zookeeper-1             | [2026-02-14 13:56:47,697] INFO ServerMetrics initialized with provider org.apache.zookeeper.metrics.impl.DefaultMetricsProvider@6bf0219d (org.apache.zookeeper.server.ServerMetrics)
+zookeeper-1             | [2026-02-14 13:56:47,700] INFO zookeeper.snapshot.trust.empty : false (org.apache.zookeeper.server.persistence.FileTxnSnapLog)
+zookeeper-1             | [2026-02-14 13:56:47,708] INFO  (org.apache.zookeeper.server.ZooKeeperServer)
+kafka-1                 | 24 [main] INFO org.apache.zookeeper.ClientCnxnSocket  - jute.maxbuffer value is 1048575 Bytes
+zookeeper-1             | [2026-02-14 13:56:47,708] INFO   ______                  _                                           (org.apache.zookeeper.server.ZooKeeperServer)
+kafka-1                 | 29 [main] INFO org.apache.zookeeper.ClientCnxn  - zookeeper.request.timeout value is 0. feature enabled=false
+zookeeper-1             | [2026-02-14 13:56:47,708] INFO  |___  /                 | |                                          (org.apache.zookeeper.server.ZooKeeperServer)
+kafka-1                 | 34 [main-SendThread(zookeeper:2181)] DEBUG org.apache.zookeeper.SaslServerPrincipal  - Canonicalized address to task3-zookeeper-1.task3_task3-net
+kafka-1                 | 35 [main-SendThread(zookeeper:2181)] INFO org.apache.zookeeper.ClientCnxn  - Opening socket connection to server zookeeper/172.22.0.4:2181.
+zookeeper-1             | [2026-02-14 13:56:47,708] INFO     / /    ___     ___   | | __   ___    ___   _ __     ___   _ __    (org.apache.zookeeper.server.ZooKeeperServer)
+kafka-1                 | 35 [main-SendThread(zookeeper:2181)] INFO org.apache.zookeeper.ClientCnxn  - SASL config status: Will not attempt to authenticate using SASL (unknown error)
+zookeeper-1             | [2026-02-14 13:56:47,708] INFO    / /    / _ \   / _ \  | |/ /  / _ \  / _ \ | '_ \   / _ \ | '__| (org.apache.zookeeper.server.ZooKeeperServer)
+kafka-1                 | 40 [main-SendThread(zookeeper:2181)] INFO org.apache.zookeeper.ClientCnxn  - Socket connection established, initiating session, client: /172.22.0.5:55572, server: zookeeper/172.22.0.4:2181
+kafka-1                 | 42 [main-SendThread(zookeeper:2181)] DEBUG org.apache.zookeeper.ClientCnxn  - Session establishment request sent on zookeeper/172.22.0.4:2181
+zookeeper-1             | [2026-02-14 13:56:47,708] INFO   / /__  | (_) | | (_) | |   <  |  __/ |  __/ | |_) | |  __/ | |     (org.apache.zookeeper.server.ZooKeeperServer)
+kafka-1                 | 54 [main-SendThread(zookeeper:2181)] INFO org.apache.zookeeper.ClientCnxn  - Session establishment complete on server zookeeper/172.22.0.4:2181, session id = 0x100006405310000, negotiated timeout = 40000
+zookeeper-1             | [2026-02-14 13:56:47,708] INFO  /_____|  \___/   \___/  |_|\_\  \___|  \___| | .__/   \___| |_| (org.apache.zookeeper.server.ZooKeeperServer)
+kafka-1                 | 56 [main] DEBUG org.apache.zookeeper.ZooKeeper  - Closing session: 0x100006405310000
+kafka-1                 | 56 [main] DEBUG org.apache.zookeeper.ClientCnxn  - Closing client for session: 0x100006405310000
+zookeeper-1             | [2026-02-14 13:56:47,708] INFO                                               | |                      (org.apache.zookeeper.server.ZooKeeperServer)
+kafka-1                 | 61 [main-SendThread(zookeeper:2181)] DEBUG org.apache.zookeeper.ClientCnxn  - Reading reply session id: 0x100006405310000, packet:: clientPath:null serverPath:null finished:false header:: 1,-11  replyHeader:: 1,2,0  request:: null response:: null
+zookeeper-1             | [2026-02-14 13:56:47,708] INFO                                               |_|                      (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,708] INFO  (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:zookeeper.version=3.6.3--6401e4ad2087061bc6b9f80dec2d69f2e3c8660a, built on 04/08/2021 16:35 GMT (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:host.name=c636694602f9 (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:java.version=11.0.15 (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:java.vendor=Azul Systems, Inc. (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:java.home=/usr/lib/jvm/zulu11-ca (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:java.class.path=/usr/bin/../share/java/kafka/netty-codec-4.1.73.Final.jar:/usr/bin/../share/java/kafka/zstd-jni-1.5.2-1.jar:/usr/bin/../share/java/kafka/zookeeper-3.6.3.jar:/usr/bin/../share/java/kafka/jackson-datatype-jdk8-2.13.2.jar:/usr/bin/../share/java/kafka/jakarta.xml.bind-api-2.3.3.jar:/usr/bin/../share/java/kafka/connect-basic-auth-extension-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/kafka-log4j-appender-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/scala-collection-compat_2.13-2.6.0.jar:/usr/bin/../share/java/kafka/rocksdbjni-6.29.4.1.jar:/usr/bin/../share/java/kafka/jackson-jaxrs-base-2.13.2.jar:/usr/bin/../share/java/kafka/jopt-simple-5.0.4.jar:/usr/bin/../share/java/kafka/netty-transport-native-unix-common-4.1.73.Final.jar:/usr/bin/../share/java/kafka/zookeeper-jute-3.6.3.jar:/usr/bin/../share/java/kafka/jetty-servlet-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jackson-module-scala_2.13-2.13.2.jar:/usr/bin/../share/java/kafka/kafka_2.13-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/jackson-module-jaxb-annotations-2.13.2.jar:/usr/bin/../share/java/kafka/lz4-java-1.8.0.jar:/usr/bin/../share/java/kafka/netty-transport-native-epoll-4.1.73.Final.jar:/usr/bin/../share/java/kafka/kafka-storage-api-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/jetty-util-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/kafka-metadata-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/kafka-streams-test-utils-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/slf4j-api-1.7.36.jar:/usr/bin/../share/java/kafka/jetty-servlets-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jersey-client-2.34.jar:/usr/bin/../share/java/kafka/kafka-clients-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/connect-transforms-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/jersey-container-servlet-2.34.jar:/usr/bin/../share/java/kafka/scala-logging_2.13-3.9.4.jar:/usr/bin/../share/java/kafka/scala-library-2.13.8.jar:/usr/bin/../share/java/kafka/scala-reflect-2.13.8.jar:/usr/bin/../share/java/kafka/slf4j-reload4j-1.7.36.jar:/usr/bin/../share/java/kafka/jline-3.21.0.jar:/usr/bin/../share/java/kafka/kafka-storage-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/jersey-container-servlet-core-2.34.jar:/usr/bin/../share/java/kafka/netty-resolver-4.1.73.Final.jar:/usr/bin/../share/java/kafka/jackson-core-2.13.2.jar:/usr/bin/../share/java/kafka/javax.servlet-api-3.1.0.jar:/usr/bin/../share/java/kafka/jakarta.validation-api-2.0.2.jar:/usr/bin/../share/java/kafka/connect-api-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/kafka-streams-examples-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/jakarta.activation-api-1.2.2.jar:/usr/bin/../share/java/kafka/netty-buffer-4.1.73.Final.jar:/usr/bin/../share/java/kafka/netty-transport-classes-epoll-4.1.73.Final.jar:/usr/bin/../share/java/kafka/jersey-hk2-2.34.jar:/usr/bin/../share/java/kafka/metrics-core-2.2.0.jar:/usr/bin/../share/java/kafka/netty-handler-4.1.73.Final.jar:/usr/bin/../share/java/kafka/javassist-3.27.0-GA.jar:/usr/bin/../share/java/kafka/netty-tcnative-classes-2.0.46.Final.jar:/usr/bin/../share/java/kafka/activation-1.1.1.jar:/usr/bin/../share/java/kafka/jackson-databind-2.13.2.2.jar:/usr/bin/../share/java/kafka/jaxb-api-2.3.0.jar:/usr/bin/../share/java/kafka/jackson-annotations-2.13.2.jar:/usr/bin/../share/java/kafka/jetty-server-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jetty-client-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jackson-dataformat-csv-2.13.2.jar:/usr/bin/../share/java/kafka/kafka-raft-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/connect-runtime-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/jersey-server-2.34.jar:/usr/bin/../share/java/kafka/jetty-continuation-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jakarta.ws.rs-api-2.1.6.jar:/usr/bin/../share/java/kafka/jose4j-0.7.9.jar:/usr/bin/../share/java/kafka/kafka-streams-scala_2.13-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/snappy-java-1.1.8.4.jar:/usr/bin/../share/java/kafka/aopalliance-repackaged-2.6.1.jar:/usr/bin/../share/java/kafka/paranamer-2.8.jar:/usr/bin/../share/java/kafka/trogdor-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/kafka-shell-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/javax.ws.rs-api-2.1.1.jar:/usr/bin/../share/java/kafka/netty-common-4.1.73.Final.jar:/usr/bin/../share/java/kafka/hk2-locator-2.6.1.jar:/usr/bin/../share/java/kafka/commons-cli-1.4.jar:/usr/bin/../share/java/kafka/jersey-common-2.34.jar:/usr/bin/../share/java/kafka/plexus-utils-3.3.0.jar:/usr/bin/../share/java/kafka/audience-annotations-0.5.0.jar:/usr/bin/../share/java/kafka/hk2-api-2.6.1.jar:/usr/bin/../share/java/kafka/maven-artifact-3.8.4.jar:/usr/bin/../share/java/kafka/metrics-core-4.1.12.1.jar:/usr/bin/../share/java/kafka/jakarta.annotation-api-1.3.5.jar:/usr/bin/../share/java/kafka/reflections-0.9.12.jar:/usr/bin/../share/java/kafka/kafka.jar:/usr/bin/../share/java/kafka/jackson-jaxrs-json-provider-2.13.2.jar:/usr/bin/../share/java/kafka/connect-json-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/kafka-streams-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/hk2-utils-2.6.1.jar:/usr/bin/../share/java/kafka/connect-mirror-client-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/reload4j-1.2.19.jar:/usr/bin/../share/java/kafka/netty-transport-4.1.73.Final.jar:/usr/bin/../share/java/kafka/commons-lang3-3.8.1.jar:/usr/bin/../share/java/kafka/connect-mirror-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/kafka-tools-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/argparse4j-0.7.0.jar:/usr/bin/../share/java/kafka/jetty-security-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jetty-util-ajax-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jetty-http-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jetty-io-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/scala-java8-compat_2.13-1.0.2.jar:/usr/bin/../share/java/kafka/jakarta.inject-2.6.1.jar:/usr/bin/../share/java/kafka/kafka-server-common-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/osgi-resource-locator-1.0.3.jar:/usr/bin/../share/java/confluent-telemetry/* (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:java.library.path=/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:java.io.tmpdir=/tmp (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:java.compiler=<NA> (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:os.name=Linux (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:os.arch=amd64 (org.apache.zookeeper.server.ZooKeeperServer)
+kafka-1                 | 62 [main-SendThread(zookeeper:2181)] WARN org.apache.zookeeper.ClientCnxn  - An exception was thrown while closing send thread for session 0x100006405310000.
+kafka-1                 | EndOfStreamException: Unable to read additional data from server sessionid 0x100006405310000, likely server has closed socket
+kafka-1                 | 	at org.apache.zookeeper.ClientCnxnSocketNIO.doIO(ClientCnxnSocketNIO.java:77)
+kafka-1                 | 	at org.apache.zookeeper.ClientCnxnSocketNIO.doTransport(ClientCnxnSocketNIO.java:350)
+kafka-1                 | 	at org.apache.zookeeper.ClientCnxn$SendThread.run(ClientCnxn.java:1290)
+kafka-1                 | 62 [main] DEBUG org.apache.zookeeper.ClientCnxn  - Disconnecting client for session: 0x100006405310000
+kafka-1                 | 167 [main] INFO org.apache.zookeeper.ZooKeeper  - Session: 0x100006405310000 closed
+kafka-1                 | 167 [main-EventThread] INFO org.apache.zookeeper.ClientCnxn  - EventThread shut down for session: 0x100006405310000
+kafka-1                 | ===> Launching ... 
+kafka-1                 | ===> Launching kafka ... 
+kafka-1                 | [2026-02-14 13:56:48,585] INFO Registered kafka:type=kafka.Log4jController MBean (kafka.utils.Log4jControllerRegistration$)
+kafka-1                 | [2026-02-14 13:56:48,798] INFO Setting -D jdk.tls.rejectClientInitiatedRenegotiation=true to disable client-initiated TLS renegotiation (org.apache.zookeeper.common.X509Util)
+kafka-1                 | [2026-02-14 13:56:48,864] INFO Registered signal handlers for TERM, INT, HUP (org.apache.kafka.common.utils.LoggingSignalHandler)
+kafka-1                 | [2026-02-14 13:56:48,866] INFO starting (kafka.server.KafkaServer)
+kafka-1                 | [2026-02-14 13:56:48,866] INFO Connecting to zookeeper on zookeeper:2181 (kafka.server.KafkaServer)
+kafka-1                 | [2026-02-14 13:56:48,876] INFO [ZooKeeperClient Kafka server] Initializing a new session to zookeeper:2181. (kafka.zookeeper.ZooKeeperClient)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:zookeeper.version=3.6.3--6401e4ad2087061bc6b9f80dec2d69f2e3c8660a, built on 04/08/2021 16:35 GMT (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:host.name=99f3d9b9c751 (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:java.version=11.0.15 (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:java.vendor=Azul Systems, Inc. (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:java.home=/usr/lib/jvm/zulu11-ca (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:java.class.path=/usr/bin/../share/java/kafka/netty-codec-4.1.73.Final.jar:/usr/bin/../share/java/kafka/zstd-jni-1.5.2-1.jar:/usr/bin/../share/java/kafka/zookeeper-3.6.3.jar:/usr/bin/../share/java/kafka/jackson-datatype-jdk8-2.13.2.jar:/usr/bin/../share/java/kafka/jakarta.xml.bind-api-2.3.3.jar:/usr/bin/../share/java/kafka/connect-basic-auth-extension-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/kafka-log4j-appender-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/scala-collection-compat_2.13-2.6.0.jar:/usr/bin/../share/java/kafka/rocksdbjni-6.29.4.1.jar:/usr/bin/../share/java/kafka/jackson-jaxrs-base-2.13.2.jar:/usr/bin/../share/java/kafka/jopt-simple-5.0.4.jar:/usr/bin/../share/java/kafka/netty-transport-native-unix-common-4.1.73.Final.jar:/usr/bin/../share/java/kafka/zookeeper-jute-3.6.3.jar:/usr/bin/../share/java/kafka/jetty-servlet-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jackson-module-scala_2.13-2.13.2.jar:/usr/bin/../share/java/kafka/kafka_2.13-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/jackson-module-jaxb-annotations-2.13.2.jar:/usr/bin/../share/java/kafka/lz4-java-1.8.0.jar:/usr/bin/../share/java/kafka/netty-transport-native-epoll-4.1.73.Final.jar:/usr/bin/../share/java/kafka/kafka-storage-api-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/jetty-util-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/kafka-metadata-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/kafka-streams-test-utils-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/slf4j-api-1.7.36.jar:/usr/bin/../share/java/kafka/jetty-servlets-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jersey-client-2.34.jar:/usr/bin/../share/java/kafka/kafka-clients-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/connect-transforms-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/jersey-container-servlet-2.34.jar:/usr/bin/../share/java/kafka/scala-logging_2.13-3.9.4.jar:/usr/bin/../share/java/kafka/scala-library-2.13.8.jar:/usr/bin/../share/java/kafka/scala-reflect-2.13.8.jar:/usr/bin/../share/java/kafka/slf4j-reload4j-1.7.36.jar:/usr/bin/../share/java/kafka/jline-3.21.0.jar:/usr/bin/../share/java/kafka/kafka-storage-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/jersey-container-servlet-core-2.34.jar:/usr/bin/../share/java/kafka/netty-resolver-4.1.73.Final.jar:/usr/bin/../share/java/kafka/jackson-core-2.13.2.jar:/usr/bin/../share/java/kafka/javax.servlet-api-3.1.0.jar:/usr/bin/../share/java/kafka/jakarta.validation-api-2.0.2.jar:/usr/bin/../share/java/kafka/connect-api-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/kafka-streams-examples-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/jakarta.activation-api-1.2.2.jar:/usr/bin/../share/java/kafka/netty-buffer-4.1.73.Final.jar:/usr/bin/../share/java/kafka/netty-transport-classes-epoll-4.1.73.Final.jar:/usr/bin/../share/java/kafka/jersey-hk2-2.34.jar:/usr/bin/../share/java/kafka/metrics-core-2.2.0.jar:/usr/bin/../share/java/kafka/netty-handler-4.1.73.Final.jar:/usr/bin/../share/java/kafka/javassist-3.27.0-GA.jar:/usr/bin/../share/java/kafka/netty-tcnative-classes-2.0.46.Final.jar:/usr/bin/../share/java/kafka/activation-1.1.1.jar:/usr/bin/../share/java/kafka/jackson-databind-2.13.2.2.jar:/usr/bin/../share/java/kafka/jaxb-api-2.3.0.jar:/usr/bin/../share/java/kafka/jackson-annotations-2.13.2.jar:/usr/bin/../share/java/kafka/jetty-server-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jetty-client-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jackson-dataformat-csv-2.13.2.jar:/usr/bin/../share/java/kafka/kafka-raft-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/connect-runtime-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/jersey-server-2.34.jar:/usr/bin/../share/java/kafka/jetty-continuation-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jakarta.ws.rs-api-2.1.6.jar:/usr/bin/../share/java/kafka/jose4j-0.7.9.jar:/usr/bin/../share/java/kafka/kafka-streams-scala_2.13-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/snappy-java-1.1.8.4.jar:/usr/bin/../share/java/kafka/aopalliance-repackaged-2.6.1.jar:/usr/bin/../share/java/kafka/paranamer-2.8.jar:/usr/bin/../share/java/kafka/trogdor-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/kafka-shell-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/javax.ws.rs-api-2.1.1.jar:/usr/bin/../share/java/kafka/netty-common-4.1.73.Final.jar:/usr/bin/../share/java/kafka/hk2-locator-2.6.1.jar:/usr/bin/../share/java/kafka/commons-cli-1.4.jar:/usr/bin/../share/java/kafka/jersey-common-2.34.jar:/usr/bin/../share/java/kafka/plexus-utils-3.3.0.jar:/usr/bin/../share/java/kafka/audience-annotations-0.5.0.jar:/usr/bin/../share/java/kafka/hk2-api-2.6.1.jar:/usr/bin/../share/java/kafka/maven-artifact-3.8.4.jar:/usr/bin/../share/java/kafka/metrics-core-4.1.12.1.jar:/usr/bin/../share/java/kafka/jakarta.annotation-api-1.3.5.jar:/usr/bin/../share/java/kafka/reflections-0.9.12.jar:/usr/bin/../share/java/kafka/kafka.jar:/usr/bin/../share/java/kafka/jackson-jaxrs-json-provider-2.13.2.jar:/usr/bin/../share/java/kafka/connect-json-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/kafka-streams-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/hk2-utils-2.6.1.jar:/usr/bin/../share/java/kafka/connect-mirror-client-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/reload4j-1.2.19.jar:/usr/bin/../share/java/kafka/netty-transport-4.1.73.Final.jar:/usr/bin/../share/java/kafka/commons-lang3-3.8.1.jar:/usr/bin/../share/java/kafka/connect-mirror-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/kafka-tools-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/argparse4j-0.7.0.jar:/usr/bin/../share/java/kafka/jetty-security-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jetty-util-ajax-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jetty-http-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/jetty-io-9.4.44.v20210927.jar:/usr/bin/../share/java/kafka/scala-java8-compat_2.13-1.0.2.jar:/usr/bin/../share/java/kafka/jakarta.inject-2.6.1.jar:/usr/bin/../share/java/kafka/kafka-server-common-7.2.1-ccs.jar:/usr/bin/../share/java/kafka/osgi-resource-locator-1.0.3.jar:/usr/bin/../share/java/confluent-telemetry/* (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:java.library.path=/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:java.io.tmpdir=/tmp (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:java.compiler=<NA> (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:os.name=Linux (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:os.arch=amd64 (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:os.version=6.17.0-14-generic (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:user.name=appuser (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:user.home=/home/appuser (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,879] INFO Client environment:user.dir=/home/appuser (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,880] INFO Client environment:os.memory.free=1010MB (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,880] INFO Client environment:os.memory.max=1024MB (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,880] INFO Client environment:os.memory.total=1024MB (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,881] INFO Initiating client connection, connectString=zookeeper:2181 sessionTimeout=18000 watcher=kafka.zookeeper.ZooKeeperClient$ZooKeeperClientWatcher$@447a020 (org.apache.zookeeper.ZooKeeper)
+kafka-1                 | [2026-02-14 13:56:48,884] INFO jute.maxbuffer value is 4194304 Bytes (org.apache.zookeeper.ClientCnxnSocket)
+kafka-1                 | [2026-02-14 13:56:48,888] INFO zookeeper.request.timeout value is 0. feature enabled=false (org.apache.zookeeper.ClientCnxn)
+kafka-1                 | [2026-02-14 13:56:48,890] INFO [ZooKeeperClient Kafka server] Waiting until connected. (kafka.zookeeper.ZooKeeperClient)
+kafka-1                 | [2026-02-14 13:56:48,890] INFO Opening socket connection to server zookeeper/172.22.0.4:2181. (org.apache.zookeeper.ClientCnxn)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:os.version=6.17.0-14-generic (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:user.name=appuser (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:user.home=/home/appuser (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:user.dir=/home/appuser (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:os.memory.free=493MB (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:os.memory.max=512MB (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO Server environment:os.memory.total=512MB (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,709] INFO zookeeper.enableEagerACLCheck = false (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,710] INFO zookeeper.digest.enabled = true (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,710] INFO zookeeper.closeSessionTxn.enabled = true (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,710] INFO zookeeper.flushDelay=0 (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,710] INFO zookeeper.maxWriteQueuePollTime=0 (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,710] INFO zookeeper.maxBatchSize=1000 (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,710] INFO zookeeper.intBufferStartingSizeBytes = 1024 (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,710] INFO Weighed connection throttling is disabled (org.apache.zookeeper.server.BlueThrottle)
+zookeeper-1             | [2026-02-14 13:56:47,711] INFO minSessionTimeout set to 4000 (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,711] INFO maxSessionTimeout set to 40000 (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,712] INFO Response cache size is initialized with value 400. (org.apache.zookeeper.server.ResponseCache)
+zookeeper-1             | [2026-02-14 13:56:47,712] INFO Response cache size is initialized with value 400. (org.apache.zookeeper.server.ResponseCache)
+zookeeper-1             | [2026-02-14 13:56:47,713] INFO zookeeper.pathStats.slotCapacity = 60 (org.apache.zookeeper.server.util.RequestPathMetricsCollector)
+zookeeper-1             | [2026-02-14 13:56:47,713] INFO zookeeper.pathStats.slotDuration = 15 (org.apache.zookeeper.server.util.RequestPathMetricsCollector)
+zookeeper-1             | [2026-02-14 13:56:47,713] INFO zookeeper.pathStats.maxDepth = 6 (org.apache.zookeeper.server.util.RequestPathMetricsCollector)
+zookeeper-1             | [2026-02-14 13:56:47,713] INFO zookeeper.pathStats.initialDelay = 5 (org.apache.zookeeper.server.util.RequestPathMetricsCollector)
+zookeeper-1             | [2026-02-14 13:56:47,713] INFO zookeeper.pathStats.delay = 5 (org.apache.zookeeper.server.util.RequestPathMetricsCollector)
+zookeeper-1             | [2026-02-14 13:56:47,713] INFO zookeeper.pathStats.enabled = false (org.apache.zookeeper.server.util.RequestPathMetricsCollector)
+zookeeper-1             | [2026-02-14 13:56:47,715] INFO The max bytes for all large requests are set to 104857600 (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,715] INFO The large request threshold is set to -1 (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,715] INFO Created server with tickTime 2000 minSessionTimeout 4000 maxSessionTimeout 40000 clientPortListenBacklog -1 datadir /var/lib/zookeeper/log/version-2 snapdir /var/lib/zookeeper/data/version-2 (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,737] INFO Logging initialized @436ms to org.eclipse.jetty.util.log.Slf4jLog (org.eclipse.jetty.util.log)
+zookeeper-1             | [2026-02-14 13:56:47,800] WARN o.e.j.s.ServletContextHandler@aba625{/,null,STOPPED} contextPath ends with /* (org.eclipse.jetty.server.handler.ContextHandler)
+zookeeper-1             | [2026-02-14 13:56:47,801] WARN Empty contextPath (org.eclipse.jetty.server.handler.ContextHandler)
+zookeeper-1             | [2026-02-14 13:56:47,814] INFO jetty-9.4.44.v20210927; built: 2021-09-27T23:02:44.612Z; git: 8da83308eeca865e495e53ef315a249d63ba9332; jvm 11.0.15+10-LTS (org.eclipse.jetty.server.Server)
+zookeeper-1             | [2026-02-14 13:56:47,838] INFO DefaultSessionIdManager workerName=node0 (org.eclipse.jetty.server.session)
+zookeeper-1             | [2026-02-14 13:56:47,838] INFO No SessionScavenger set, using defaults (org.eclipse.jetty.server.session)
+zookeeper-1             | [2026-02-14 13:56:47,839] INFO node0 Scavenging every 660000ms (org.eclipse.jetty.server.session)
+zookeeper-1             | [2026-02-14 13:56:47,842] WARN ServletContext@o.e.j.s.ServletContextHandler@aba625{/,null,STARTING} has uncovered http methods for path: /* (org.eclipse.jetty.security.SecurityHandler)
+zookeeper-1             | [2026-02-14 13:56:47,850] INFO Started o.e.j.s.ServletContextHandler@aba625{/,null,AVAILABLE} (org.eclipse.jetty.server.handler.ContextHandler)
+zookeeper-1             | [2026-02-14 13:56:47,861] INFO Started ServerConnector@273444fe{HTTP/1.1, (http/1.1)}{0.0.0.0:8080} (org.eclipse.jetty.server.AbstractConnector)
+zookeeper-1             | [2026-02-14 13:56:47,861] INFO Started @560ms (org.eclipse.jetty.server.Server)
+zookeeper-1             | [2026-02-14 13:56:47,861] INFO Started AdminServer on address 0.0.0.0, port 8080 and command URL /commands (org.apache.zookeeper.server.admin.JettyAdminServer)
+zookeeper-1             | [2026-02-14 13:56:47,865] INFO Using org.apache.zookeeper.server.NIOServerCnxnFactory as server connection factory (org.apache.zookeeper.server.ServerCnxnFactory)
+zookeeper-1             | [2026-02-14 13:56:47,866] WARN maxCnxns is not configured, using default value 0. (org.apache.zookeeper.server.ServerCnxnFactory)
+zookeeper-1             | [2026-02-14 13:56:47,867] INFO Configuring NIO connection handler with 10s sessionless connection timeout, 2 selector thread(s), 24 worker threads, and 64 kB direct buffers. (org.apache.zookeeper.server.NIOServerCnxnFactory)
+zookeeper-1             | [2026-02-14 13:56:47,868] INFO binding to port 0.0.0.0/0.0.0.0:2181 (org.apache.zookeeper.server.NIOServerCnxnFactory)
+zookeeper-1             | [2026-02-14 13:56:47,878] INFO Using org.apache.zookeeper.server.watch.WatchManager as watch manager (org.apache.zookeeper.server.watch.WatchManagerFactory)
+zookeeper-1             | [2026-02-14 13:56:47,878] INFO Using org.apache.zookeeper.server.watch.WatchManager as watch manager (org.apache.zookeeper.server.watch.WatchManagerFactory)
+zookeeper-1             | [2026-02-14 13:56:47,879] INFO zookeeper.snapshotSizeFactor = 0.33 (org.apache.zookeeper.server.ZKDatabase)
+zookeeper-1             | [2026-02-14 13:56:47,879] INFO zookeeper.commitLogCount=500 (org.apache.zookeeper.server.ZKDatabase)
+zookeeper-1             | [2026-02-14 13:56:47,883] INFO zookeeper.snapshot.compression.method = CHECKED (org.apache.zookeeper.server.persistence.SnapStream)
+zookeeper-1             | [2026-02-14 13:56:47,884] INFO Snapshotting: 0x0 to /var/lib/zookeeper/data/version-2/snapshot.0 (org.apache.zookeeper.server.persistence.FileTxnSnapLog)
+zookeeper-1             | [2026-02-14 13:56:47,886] INFO Snapshot loaded in 7 ms, highest zxid is 0x0, digest is 1371985504 (org.apache.zookeeper.server.ZKDatabase)
+zookeeper-1             | [2026-02-14 13:56:47,886] INFO Snapshotting: 0x0 to /var/lib/zookeeper/data/version-2/snapshot.0 (org.apache.zookeeper.server.persistence.FileTxnSnapLog)
+zookeeper-1             | [2026-02-14 13:56:47,886] INFO Snapshot taken in 0 ms (org.apache.zookeeper.server.ZooKeeperServer)
+zookeeper-1             | [2026-02-14 13:56:47,892] INFO PrepRequestProcessor (sid:0) started, reconfigEnabled=false (org.apache.zookeeper.server.PrepRequestProcessor)
+zookeeper-1             | [2026-02-14 13:56:47,893] INFO zookeeper.request_throttler.shutdownTimeout = 10000 (org.apache.zookeeper.server.RequestThrottler)
+zookeeper-1             | [2026-02-14 13:56:47,905] INFO Using checkIntervalMs=60000 maxPerMinute=10000 maxNeverUsedIntervalMs=0 (org.apache.zookeeper.server.ContainerManager)
+zookeeper-1             | [2026-02-14 13:56:47,905] INFO ZooKeeper audit is disabled. (org.apache.zookeeper.audit.ZKAuditProvider)
+zookeeper-1             | [2026-02-14 13:56:47,993] INFO Creating new log file: log.1 (org.apache.zookeeper.server.persistence.FileTxnLog)
+kafka-1                 | [2026-02-14 13:56:48,894] INFO Socket connection established, initiating session, client: /172.22.0.5:55588, server: zookeeper/172.22.0.4:2181 (org.apache.zookeeper.ClientCnxn)
+kafka-1                 | [2026-02-14 13:56:48,898] INFO Session establishment complete on server zookeeper/172.22.0.4:2181, session id = 0x100006405310001, negotiated timeout = 18000 (org.apache.zookeeper.ClientCnxn)
+kafka-1                 | [2026-02-14 13:56:48,901] INFO [ZooKeeperClient Kafka server] Connected. (kafka.zookeeper.ZooKeeperClient)
+kafka-1                 | [2026-02-14 13:56:48,976] INFO [feature-zk-node-event-process-thread]: Starting (kafka.server.FinalizedFeatureChangeListener$ChangeNotificationProcessorThread)
+kafka-1                 | [2026-02-14 13:56:48,984] INFO Feature ZK node at path: /feature does not exist (kafka.server.FinalizedFeatureChangeListener)
+kafka-1                 | [2026-02-14 13:56:48,985] INFO Cleared cache (kafka.server.FinalizedFeatureCache)
+kafka-1                 | [2026-02-14 13:56:49,137] INFO Cluster ID = X11mBNwKRRqy88qJ1Y-KOA (kafka.server.KafkaServer)
+kafka-1                 | [2026-02-14 13:56:49,139] WARN No meta.properties file under dir /var/lib/kafka/data/meta.properties (kafka.server.BrokerMetadataCheckpoint)
+kafka-1                 | [2026-02-14 13:56:49,167] INFO KafkaConfig values: 
+kafka-1                 | 	advertised.listeners = PLAINTEXT://kafka:9092
+kafka-1                 | 	alter.config.policy.class.name = null
+kafka-1                 | 	alter.log.dirs.replication.quota.window.num = 11
+kafka-1                 | 	alter.log.dirs.replication.quota.window.size.seconds = 1
+kafka-1                 | 	authorizer.class.name = 
+kafka-1                 | 	auto.create.topics.enable = true
+kafka-1                 | 	auto.leader.rebalance.enable = true
+kafka-1                 | 	background.threads = 10
+kafka-1                 | 	broker.heartbeat.interval.ms = 2000
+kafka-1                 | 	broker.id = 1
+kafka-1                 | 	broker.id.generation.enable = true
+kafka-1                 | 	broker.rack = null
+kafka-1                 | 	broker.session.timeout.ms = 9000
+kafka-1                 | 	client.quota.callback.class = null
+kafka-1                 | 	compression.type = producer
+kafka-1                 | 	connection.failed.authentication.delay.ms = 100
+kafka-1                 | 	connections.max.idle.ms = 600000
+kafka-1                 | 	connections.max.reauth.ms = 0
+kafka-1                 | 	control.plane.listener.name = null
+kafka-1                 | 	controlled.shutdown.enable = true
+kafka-1                 | 	controlled.shutdown.max.retries = 3
+kafka-1                 | 	controlled.shutdown.retry.backoff.ms = 5000
+kafka-1                 | 	controller.listener.names = null
+kafka-1                 | 	controller.quorum.append.linger.ms = 25
+kafka-1                 | 	controller.quorum.election.backoff.max.ms = 1000
+kafka-1                 | 	controller.quorum.election.timeout.ms = 1000
+kafka-1                 | 	controller.quorum.fetch.timeout.ms = 2000
+kafka-1                 | 	controller.quorum.request.timeout.ms = 2000
+kafka-1                 | 	controller.quorum.retry.backoff.ms = 20
+kafka-1                 | 	controller.quorum.voters = []
+kafka-1                 | 	controller.quota.window.num = 11
+kafka-1                 | 	controller.quota.window.size.seconds = 1
+kafka-1                 | 	controller.socket.timeout.ms = 30000
+kafka-1                 | 	create.topic.policy.class.name = null
+kafka-1                 | 	default.replication.factor = 1
+kafka-1                 | 	delegation.token.expiry.check.interval.ms = 3600000
+kafka-1                 | 	delegation.token.expiry.time.ms = 86400000
+kafka-1                 | 	delegation.token.master.key = null
+kafka-1                 | 	delegation.token.max.lifetime.ms = 604800000
+kafka-1                 | 	delegation.token.secret.key = null
+kafka-1                 | 	delete.records.purgatory.purge.interval.requests = 1
+kafka-1                 | 	delete.topic.enable = true
+kafka-1                 | 	fetch.max.bytes = 57671680
+kafka-1                 | 	fetch.purgatory.purge.interval.requests = 1000
+kafka-1                 | 	group.initial.rebalance.delay.ms = 3000
+kafka-1                 | 	group.max.session.timeout.ms = 1800000
+kafka-1                 | 	group.max.size = 2147483647
+kafka-1                 | 	group.min.session.timeout.ms = 6000
+kafka-1                 | 	initial.broker.registration.timeout.ms = 60000
+kafka-1                 | 	inter.broker.listener.name = null
+kafka-1                 | 	inter.broker.protocol.version = 3.2-IV0
+kafka-1                 | 	kafka.metrics.polling.interval.secs = 10
+kafka-1                 | 	kafka.metrics.reporters = []
+kafka-1                 | 	leader.imbalance.check.interval.seconds = 300
+kafka-1                 | 	leader.imbalance.per.broker.percentage = 10
+kafka-1                 | 	listener.security.protocol.map = PLAINTEXT:PLAINTEXT,SSL:SSL,SASL_PLAINTEXT:SASL_PLAINTEXT,SASL_SSL:SASL_SSL
+kafka-1                 | 	listeners = PLAINTEXT://0.0.0.0:9092
+kafka-1                 | 	log.cleaner.backoff.ms = 15000
+kafka-1                 | 	log.cleaner.dedupe.buffer.size = 134217728
+kafka-1                 | 	log.cleaner.delete.retention.ms = 86400000
+kafka-1                 | 	log.cleaner.enable = true
+kafka-1                 | 	log.cleaner.io.buffer.load.factor = 0.9
+kafka-1                 | 	log.cleaner.io.buffer.size = 524288
+kafka-1                 | 	log.cleaner.io.max.bytes.per.second = 1.7976931348623157E308
+kafka-1                 | 	log.cleaner.max.compaction.lag.ms = 9223372036854775807
+kafka-1                 | 	log.cleaner.min.cleanable.ratio = 0.5
+kafka-1                 | 	log.cleaner.min.compaction.lag.ms = 0
+kafka-1                 | 	log.cleaner.threads = 1
+kafka-1                 | 	log.cleanup.policy = [delete]
+kafka-1                 | 	log.dir = /tmp/kafka-logs
+kafka-1                 | 	log.dirs = /var/lib/kafka/data
+kafka-1                 | 	log.flush.interval.messages = 9223372036854775807
+kafka-1                 | 	log.flush.interval.ms = null
+kafka-1                 | 	log.flush.offset.checkpoint.interval.ms = 60000
+kafka-1                 | 	log.flush.scheduler.interval.ms = 9223372036854775807
+kafka-1                 | 	log.flush.start.offset.checkpoint.interval.ms = 60000
+kafka-1                 | 	log.index.interval.bytes = 4096
+kafka-1                 | 	log.index.size.max.bytes = 10485760
+kafka-1                 | 	log.message.downconversion.enable = true
+kafka-1                 | 	log.message.format.version = 3.0-IV1
+kafka-1                 | 	log.message.timestamp.difference.max.ms = 9223372036854775807
+kafka-1                 | 	log.message.timestamp.type = CreateTime
+kafka-1                 | 	log.preallocate = false
+kafka-1                 | 	log.retention.bytes = -1
+kafka-1                 | 	log.retention.check.interval.ms = 300000
+kafka-1                 | 	log.retention.hours = 168
+kafka-1                 | 	log.retention.minutes = null
+kafka-1                 | 	log.retention.ms = null
+kafka-1                 | 	log.roll.hours = 168
+kafka-1                 | 	log.roll.jitter.hours = 0
+kafka-1                 | 	log.roll.jitter.ms = null
+kafka-1                 | 	log.roll.ms = null
+kafka-1                 | 	log.segment.bytes = 1073741824
+kafka-1                 | 	log.segment.delete.delay.ms = 60000
+kafka-1                 | 	max.connection.creation.rate = 2147483647
+kafka-1                 | 	max.connections = 2147483647
+kafka-1                 | 	max.connections.per.ip = 2147483647
+kafka-1                 | 	max.connections.per.ip.overrides = 
+kafka-1                 | 	max.incremental.fetch.session.cache.slots = 1000
+kafka-1                 | 	message.max.bytes = 1048588
+kafka-1                 | 	metadata.log.dir = null
+kafka-1                 | 	metadata.log.max.record.bytes.between.snapshots = 20971520
+kafka-1                 | 	metadata.log.segment.bytes = 1073741824
+kafka-1                 | 	metadata.log.segment.min.bytes = 8388608
+kafka-1                 | 	metadata.log.segment.ms = 604800000
+kafka-1                 | 	metadata.max.retention.bytes = -1
+kafka-1                 | 	metadata.max.retention.ms = 604800000
+kafka-1                 | 	metric.reporters = []
+kafka-1                 | 	metrics.num.samples = 2
+kafka-1                 | 	metrics.recording.level = INFO
+kafka-1                 | 	metrics.sample.window.ms = 30000
+kafka-1                 | 	min.insync.replicas = 1
+kafka-1                 | 	node.id = 1
+kafka-1                 | 	num.io.threads = 8
+kafka-1                 | 	num.network.threads = 3
+kafka-1                 | 	num.partitions = 1
+kafka-1                 | 	num.recovery.threads.per.data.dir = 1
+kafka-1                 | 	num.replica.alter.log.dirs.threads = null
+kafka-1                 | 	num.replica.fetchers = 1
+kafka-1                 | 	offset.metadata.max.bytes = 4096
+kafka-1                 | 	offsets.commit.required.acks = -1
+kafka-1                 | 	offsets.commit.timeout.ms = 5000
+kafka-1                 | 	offsets.load.buffer.size = 5242880
+kafka-1                 | 	offsets.retention.check.interval.ms = 600000
+kafka-1                 | 	offsets.retention.minutes = 10080
+kafka-1                 | 	offsets.topic.compression.codec = 0
+kafka-1                 | 	offsets.topic.num.partitions = 50
+kafka-1                 | 	offsets.topic.replication.factor = 1
+kafka-1                 | 	offsets.topic.segment.bytes = 104857600
+kafka-1                 | 	password.encoder.cipher.algorithm = AES/CBC/PKCS5Padding
+kafka-1                 | 	password.encoder.iterations = 4096
+kafka-1                 | 	password.encoder.key.length = 128
+kafka-1                 | 	password.encoder.keyfactory.algorithm = null
+kafka-1                 | 	password.encoder.old.secret = null
+kafka-1                 | 	password.encoder.secret = null
+kafka-1                 | 	principal.builder.class = class org.apache.kafka.common.security.authenticator.DefaultKafkaPrincipalBuilder
+kafka-1                 | 	process.roles = []
+kafka-1                 | 	producer.purgatory.purge.interval.requests = 1000
+kafka-1                 | 	queued.max.request.bytes = -1
+kafka-1                 | 	queued.max.requests = 500
+kafka-1                 | 	quota.window.num = 11
+kafka-1                 | 	quota.window.size.seconds = 1
+kafka-1                 | 	remote.log.index.file.cache.total.size.bytes = 1073741824
+kafka-1                 | 	remote.log.manager.task.interval.ms = 30000
+kafka-1                 | 	remote.log.manager.task.retry.backoff.max.ms = 30000
+kafka-1                 | 	remote.log.manager.task.retry.backoff.ms = 500
+kafka-1                 | 	remote.log.manager.task.retry.jitter = 0.2
+kafka-1                 | 	remote.log.manager.thread.pool.size = 10
+kafka-1                 | 	remote.log.metadata.manager.class.name = null
+kafka-1                 | 	remote.log.metadata.manager.class.path = null
+kafka-1                 | 	remote.log.metadata.manager.impl.prefix = null
+kafka-1                 | 	remote.log.metadata.manager.listener.name = null
+kafka-1                 | 	remote.log.reader.max.pending.tasks = 100
+kafka-1                 | 	remote.log.reader.threads = 10
+kafka-1                 | 	remote.log.storage.manager.class.name = null
+kafka-1                 | 	remote.log.storage.manager.class.path = null
+kafka-1                 | 	remote.log.storage.manager.impl.prefix = null
+kafka-1                 | 	remote.log.storage.system.enable = false
+kafka-1                 | 	replica.fetch.backoff.ms = 1000
+kafka-1                 | 	replica.fetch.max.bytes = 1048576
+kafka-1                 | 	replica.fetch.min.bytes = 1
+kafka-1                 | 	replica.fetch.response.max.bytes = 10485760
+kafka-1                 | 	replica.fetch.wait.max.ms = 500
+kafka-1                 | 	replica.high.watermark.checkpoint.interval.ms = 5000
+kafka-1                 | 	replica.lag.time.max.ms = 30000
+kafka-1                 | 	replica.selector.class = null
+kafka-1                 | 	replica.socket.receive.buffer.bytes = 65536
+kafka-1                 | 	replica.socket.timeout.ms = 30000
+kafka-1                 | 	replication.quota.window.num = 11
+kafka-1                 | 	replication.quota.window.size.seconds = 1
+kafka-1                 | 	request.timeout.ms = 30000
+kafka-1                 | 	reserved.broker.max.id = 1000
+kafka-1                 | 	sasl.client.callback.handler.class = null
+kafka-1                 | 	sasl.enabled.mechanisms = [GSSAPI]
+kafka-1                 | 	sasl.jaas.config = null
+kafka-1                 | 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+kafka-1                 | 	sasl.kerberos.min.time.before.relogin = 60000
+kafka-1                 | 	sasl.kerberos.principal.to.local.rules = [DEFAULT]
+kafka-1                 | 	sasl.kerberos.service.name = null
+kafka-1                 | 	sasl.kerberos.ticket.renew.jitter = 0.05
+kafka-1                 | 	sasl.kerberos.ticket.renew.window.factor = 0.8
+kafka-1                 | 	sasl.login.callback.handler.class = null
+kafka-1                 | 	sasl.login.class = null
+kafka-1                 | 	sasl.login.connect.timeout.ms = null
+kafka-1                 | 	sasl.login.read.timeout.ms = null
+kafka-1                 | 	sasl.login.refresh.buffer.seconds = 300
+kafka-1                 | 	sasl.login.refresh.min.period.seconds = 60
+kafka-1                 | 	sasl.login.refresh.window.factor = 0.8
+kafka-1                 | 	sasl.login.refresh.window.jitter = 0.05
+kafka-1                 | 	sasl.login.retry.backoff.max.ms = 10000
+kafka-1                 | 	sasl.login.retry.backoff.ms = 100
+kafka-1                 | 	sasl.mechanism.controller.protocol = GSSAPI
+kafka-1                 | 	sasl.mechanism.inter.broker.protocol = GSSAPI
+kafka-1                 | 	sasl.oauthbearer.clock.skew.seconds = 30
+kafka-1                 | 	sasl.oauthbearer.expected.audience = null
+kafka-1                 | 	sasl.oauthbearer.expected.issuer = null
+kafka-1                 | 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+kafka-1                 | 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+kafka-1                 | 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+kafka-1                 | 	sasl.oauthbearer.jwks.endpoint.url = null
+kafka-1                 | 	sasl.oauthbearer.scope.claim.name = scope
+kafka-1                 | 	sasl.oauthbearer.sub.claim.name = sub
+kafka-1                 | 	sasl.oauthbearer.token.endpoint.url = null
+kafka-1                 | 	sasl.server.callback.handler.class = null
+kafka-1                 | 	security.inter.broker.protocol = PLAINTEXT
+kafka-1                 | 	security.providers = null
+kafka-1                 | 	socket.connection.setup.timeout.max.ms = 30000
+kafka-1                 | 	socket.connection.setup.timeout.ms = 10000
+kafka-1                 | 	socket.listen.backlog.size = 50
+kafka-1                 | 	socket.receive.buffer.bytes = 102400
+kafka-1                 | 	socket.request.max.bytes = 104857600
+kafka-1                 | 	socket.send.buffer.bytes = 102400
+kafka-1                 | 	ssl.cipher.suites = []
+kafka-1                 | 	ssl.client.auth = none
+kafka-1                 | 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+kafka-1                 | 	ssl.endpoint.identification.algorithm = https
+kafka-1                 | 	ssl.engine.factory.class = null
+kafka-1                 | 	ssl.key.password = null
+kafka-1                 | 	ssl.keymanager.algorithm = SunX509
+kafka-1                 | 	ssl.keystore.certificate.chain = null
+kafka-1                 | 	ssl.keystore.key = null
+kafka-1                 | 	ssl.keystore.location = null
+kafka-1                 | 	ssl.keystore.password = null
+kafka-1                 | 	ssl.keystore.type = JKS
+kafka-1                 | 	ssl.principal.mapping.rules = DEFAULT
+kafka-1                 | 	ssl.protocol = TLSv1.3
+kafka-1                 | 	ssl.provider = null
+kafka-1                 | 	ssl.secure.random.implementation = null
+kafka-1                 | 	ssl.trustmanager.algorithm = PKIX
+kafka-1                 | 	ssl.truststore.certificates = null
+kafka-1                 | 	ssl.truststore.location = null
+kafka-1                 | 	ssl.truststore.password = null
+kafka-1                 | 	ssl.truststore.type = JKS
+kafka-1                 | 	transaction.abort.timed.out.transaction.cleanup.interval.ms = 10000
+kafka-1                 | 	transaction.max.timeout.ms = 900000
+kafka-1                 | 	transaction.remove.expired.transaction.cleanup.interval.ms = 3600000
+kafka-1                 | 	transaction.state.log.load.buffer.size = 5242880
+kafka-1                 | 	transaction.state.log.min.isr = 2
+kafka-1                 | 	transaction.state.log.num.partitions = 50
+kafka-1                 | 	transaction.state.log.replication.factor = 3
+kafka-1                 | 	transaction.state.log.segment.bytes = 104857600
+kafka-1                 | 	transactional.id.expiration.ms = 604800000
+kafka-1                 | 	unclean.leader.election.enable = false
+kafka-1                 | 	zookeeper.clientCnxnSocket = null
+kafka-1                 | 	zookeeper.connect = zookeeper:2181
+kafka-1                 | 	zookeeper.connection.timeout.ms = null
+kafka-1                 | 	zookeeper.max.in.flight.requests = 10
+kafka-1                 | 	zookeeper.session.timeout.ms = 18000
+kafka-1                 | 	zookeeper.set.acl = false
+kafka-1                 | 	zookeeper.ssl.cipher.suites = null
+kafka-1                 | 	zookeeper.ssl.client.enable = false
+kafka-1                 | 	zookeeper.ssl.crl.enable = false
+kafka-1                 | 	zookeeper.ssl.enabled.protocols = null
+kafka-1                 | 	zookeeper.ssl.endpoint.identification.algorithm = HTTPS
+kafka-1                 | 	zookeeper.ssl.keystore.location = null
+kafka-1                 | 	zookeeper.ssl.keystore.password = null
+kafka-1                 | 	zookeeper.ssl.keystore.type = null
+kafka-1                 | 	zookeeper.ssl.ocsp.enable = false
+kafka-1                 | 	zookeeper.ssl.protocol = TLSv1.2
+kafka-1                 | 	zookeeper.ssl.truststore.location = null
+kafka-1                 | 	zookeeper.ssl.truststore.password = null
+kafka-1                 | 	zookeeper.ssl.truststore.type = null
+kafka-1                 |  (kafka.server.KafkaConfig)
+kafka-1                 | [2026-02-14 13:56:49,198] INFO [ThrottledChannelReaper-Fetch]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka-1                 | [2026-02-14 13:56:49,198] INFO [ThrottledChannelReaper-Produce]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka-1                 | [2026-02-14 13:56:49,199] INFO [ThrottledChannelReaper-Request]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka-1                 | [2026-02-14 13:56:49,200] INFO [ThrottledChannelReaper-ControllerMutation]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka-1                 | [2026-02-14 13:56:49,225] INFO Loading logs from log dirs ArraySeq(/var/lib/kafka/data) (kafka.log.LogManager)
+kafka-1                 | [2026-02-14 13:56:49,226] INFO Attempting recovery for all logs in /var/lib/kafka/data since no clean shutdown file was found (kafka.log.LogManager)
+kafka-1                 | [2026-02-14 13:56:49,229] INFO Loaded 0 logs in 4ms. (kafka.log.LogManager)
+kafka-1                 | [2026-02-14 13:56:49,230] INFO Starting log cleanup with a period of 300000 ms. (kafka.log.LogManager)
+kafka-1                 | [2026-02-14 13:56:49,231] INFO Starting log flusher with a default period of 9223372036854775807 ms. (kafka.log.LogManager)
+kafka-1                 | [2026-02-14 13:56:49,239] INFO Starting the log cleaner (kafka.log.LogCleaner)
+kafka-1                 | [2026-02-14 13:56:49,279] INFO [kafka-log-cleaner-thread-0]: Starting (kafka.log.LogCleaner)
+kafka-1                 | [2026-02-14 13:56:49,439] INFO [BrokerToControllerChannelManager broker=1 name=forwarding]: Starting (kafka.server.BrokerToControllerRequestThread)
+kafka-1                 | [2026-02-14 13:56:49,532] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+kafka-1                 | [2026-02-14 13:56:49,534] INFO Awaiting socket connections on 0.0.0.0:9092. (kafka.network.DataPlaneAcceptor)
+kafka-1                 | [2026-02-14 13:56:49,552] INFO [SocketServer listenerType=ZK_BROKER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(PLAINTEXT) (kafka.network.SocketServer)
+kafka-1                 | [2026-02-14 13:56:49,558] INFO [BrokerToControllerChannelManager broker=1 name=alterPartition]: Starting (kafka.server.BrokerToControllerRequestThread)
+kafka-1                 | [2026-02-14 13:56:49,573] INFO [ExpirationReaper-1-Produce]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1                 | [2026-02-14 13:56:49,574] INFO [ExpirationReaper-1-Fetch]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1                 | [2026-02-14 13:56:49,575] INFO [ExpirationReaper-1-DeleteRecords]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1                 | [2026-02-14 13:56:49,575] INFO [ExpirationReaper-1-ElectLeader]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1                 | [2026-02-14 13:56:49,586] INFO [LogDirFailureHandler]: Starting (kafka.server.ReplicaManager$LogDirFailureHandler)
+kafka-1                 | [2026-02-14 13:56:49,602] INFO Creating /brokers/ids/1 (is it secure? false) (kafka.zk.KafkaZkClient)
+kafka-1                 | [2026-02-14 13:56:49,615] INFO Stat of the created znode at /brokers/ids/1 is: 27,27,1771077409610,1771077409610,1,0,0,72058023621754881,194,0,27
+kafka-1                 |  (kafka.zk.KafkaZkClient)
+kafka-1                 | [2026-02-14 13:56:49,615] INFO Registered broker 1 at path /brokers/ids/1 with addresses: PLAINTEXT://kafka:9092, czxid (broker epoch): 27 (kafka.zk.KafkaZkClient)
+kafka-1                 | [2026-02-14 13:56:49,651] INFO [ControllerEventThread controllerId=1] Starting (kafka.controller.ControllerEventManager$ControllerEventThread)
+kafka-1                 | [2026-02-14 13:56:49,656] INFO [ExpirationReaper-1-topic]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1                 | [2026-02-14 13:56:49,660] INFO [ExpirationReaper-1-Heartbeat]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1                 | [2026-02-14 13:56:49,660] INFO Successfully created /controller_epoch with initial epoch 0 (kafka.zk.KafkaZkClient)
+kafka-1                 | [2026-02-14 13:56:49,661] INFO [ExpirationReaper-1-Rebalance]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1                 | [2026-02-14 13:56:49,664] INFO [Controller id=1] 1 successfully elected as the controller. Epoch incremented to 1 and epoch zk version is now 1 (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,667] INFO [Controller id=1] Creating FeatureZNode at path: /feature with contents: FeatureZNode(Enabled,Features{}) (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,669] INFO Feature ZK node created at path: /feature (kafka.server.FinalizedFeatureChangeListener)
+kafka-1                 | [2026-02-14 13:56:49,674] INFO [GroupCoordinator 1]: Starting up. (kafka.coordinator.group.GroupCoordinator)
+kafka-1                 | [2026-02-14 13:56:49,677] INFO [GroupCoordinator 1]: Startup complete. (kafka.coordinator.group.GroupCoordinator)
+kafka-1                 | [2026-02-14 13:56:49,693] INFO [TransactionCoordinator id=1] Starting up. (kafka.coordinator.transaction.TransactionCoordinator)
+kafka-1                 | [2026-02-14 13:56:49,693] INFO Updated cache from existing <empty> to latest FinalizedFeaturesAndEpoch(features=Features{}, epoch=0). (kafka.server.FinalizedFeatureCache)
+kafka-1                 | [2026-02-14 13:56:49,693] INFO [Controller id=1] Registering handlers (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,695] INFO [Transaction Marker Channel Manager 1]: Starting (kafka.coordinator.transaction.TransactionMarkerChannelManager)
+kafka-1                 | [2026-02-14 13:56:49,695] INFO [TransactionCoordinator id=1] Startup complete. (kafka.coordinator.transaction.TransactionCoordinator)
+kafka-1                 | [2026-02-14 13:56:49,695] INFO [Controller id=1] Deleting log dir event notifications (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,697] INFO [Controller id=1] Deleting isr change notifications (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,699] INFO [Controller id=1] Initializing controller context (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,708] INFO [Controller id=1] Initialized broker epochs cache: HashMap(1 -> 27) (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,711] DEBUG [Controller id=1] Register BrokerModifications handler for Set(1) (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,715] DEBUG [Channel manager on controller 1]: Controller 1 trying to connect to broker 1 (kafka.controller.ControllerChannelManager)
+kafka-1                 | [2026-02-14 13:56:49,721] INFO [RequestSendThread controllerId=1] Starting (kafka.controller.RequestSendThread)
+kafka-1                 | [2026-02-14 13:56:49,722] INFO [Controller id=1] Currently active brokers in the cluster: Set(1) (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,722] INFO [Controller id=1] Currently shutting brokers in the cluster: HashSet() (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,722] INFO [ExpirationReaper-1-AlterAcls]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1                 | [2026-02-14 13:56:49,722] INFO [Controller id=1] Current list of topics in the cluster: HashSet() (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,723] INFO [Controller id=1] Fetching topic deletions in progress (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,725] INFO [Controller id=1] List of topics to be deleted:  (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,725] INFO [Controller id=1] List of topics ineligible for deletion:  (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,725] INFO [Controller id=1] Initializing topic deletion manager (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,725] INFO [Topic Deletion Manager 1] Initializing manager with initial deletions: Set(), initial ineligible deletions: HashSet() (kafka.controller.TopicDeletionManager)
+kafka-1                 | [2026-02-14 13:56:49,726] INFO [Controller id=1] Sending update metadata request (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,728] INFO [Controller id=1 epoch=1] Sending UpdateMetadata request to brokers HashSet(1) for 0 partitions (state.change.logger)
+kafka-1                 | [2026-02-14 13:56:49,731] INFO [ReplicaStateMachine controllerId=1] Initializing replica state (kafka.controller.ZkReplicaStateMachine)
+kafka-1                 | [2026-02-14 13:56:49,732] INFO [ReplicaStateMachine controllerId=1] Triggering online replica state changes (kafka.controller.ZkReplicaStateMachine)
+kafka-1                 | [2026-02-14 13:56:49,734] INFO [ReplicaStateMachine controllerId=1] Triggering offline replica state changes (kafka.controller.ZkReplicaStateMachine)
+kafka-1                 | [2026-02-14 13:56:49,734] DEBUG [ReplicaStateMachine controllerId=1] Started replica state machine with initial state -> HashMap() (kafka.controller.ZkReplicaStateMachine)
+kafka-1                 | [2026-02-14 13:56:49,735] INFO [PartitionStateMachine controllerId=1] Initializing partition state (kafka.controller.ZkPartitionStateMachine)
+kafka-1                 | [2026-02-14 13:56:49,735] INFO [PartitionStateMachine controllerId=1] Triggering online partition state changes (kafka.controller.ZkPartitionStateMachine)
+kafka-1                 | [2026-02-14 13:56:49,736] INFO [/config/changes-event-process-thread]: Starting (kafka.common.ZkNodeChangeNotificationListener$ChangeEventProcessThread)
+kafka-1                 | [2026-02-14 13:56:49,736] INFO [RequestSendThread controllerId=1] Controller 1 connected to kafka:9092 (id: 1 rack: null) for sending state change requests (kafka.controller.RequestSendThread)
+kafka-1                 | [2026-02-14 13:56:49,737] DEBUG [PartitionStateMachine controllerId=1] Started partition state machine with initial state -> HashMap() (kafka.controller.ZkPartitionStateMachine)
+kafka-1                 | [2026-02-14 13:56:49,738] INFO [Controller id=1] Ready to serve as the new controller with epoch 1 (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,741] INFO [Controller id=1] Partitions undergoing preferred replica election:  (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,741] INFO [Controller id=1] Partitions that completed preferred replica election:  (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,742] INFO [Controller id=1] Skipping preferred replica election for partitions due to topic deletion:  (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,742] INFO [Controller id=1] Resuming preferred replica election for partitions:  (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,742] INFO [Controller id=1] Starting replica leader election (PREFERRED) for partitions  triggered by ZkTriggered (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,744] INFO [SocketServer listenerType=ZK_BROKER, nodeId=1] Starting socket server acceptors and processors (kafka.network.SocketServer)
+kafka-1                 | [2026-02-14 13:56:49,748] INFO [SocketServer listenerType=ZK_BROKER, nodeId=1] Started data-plane acceptor and processor(s) for endpoint : ListenerName(PLAINTEXT) (kafka.network.SocketServer)
+kafka-1                 | [2026-02-14 13:56:49,748] INFO [SocketServer listenerType=ZK_BROKER, nodeId=1] Started socket server acceptors and processors (kafka.network.SocketServer)
+kafka-1                 | [2026-02-14 13:56:49,751] INFO Kafka version: 7.2.1-ccs (org.apache.kafka.common.utils.AppInfoParser)
+kafka-1                 | [2026-02-14 13:56:49,751] INFO [Controller id=1] Starting the controller scheduler (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:49,751] INFO Kafka commitId: 80334008361592c187b36a27536f10f33fe93aa3 (org.apache.kafka.common.utils.AppInfoParser)
+kafka-1                 | [2026-02-14 13:56:49,751] INFO Kafka startTimeMs: 1771077409748 (org.apache.kafka.common.utils.AppInfoParser)
+kafka-1                 | [2026-02-14 13:56:49,752] INFO [KafkaServer id=1] started (kafka.server.KafkaServer)
+kafka-1                 | [2026-02-14 13:56:49,770] TRACE [Controller id=1 epoch=1] Received response UpdateMetadataResponseData(errorCode=0) for request UPDATE_METADATA with correlation id 0 sent to broker kafka:9092 (id: 1 rack: null) (state.change.logger)
+kafka-1                 | [2026-02-14 13:56:49,846] INFO [BrokerToControllerChannelManager broker=1 name=forwarding]: Recorded new controller, from now on will use broker kafka:9092 (id: 1 rack: null) (kafka.server.BrokerToControllerRequestThread)
+kafka-1                 | [2026-02-14 13:56:49,859] INFO [BrokerToControllerChannelManager broker=1 name=alterPartition]: Recorded new controller, from now on will use broker kafka:9092 (id: 1 rack: null) (kafka.server.BrokerToControllerRequestThread)
+kafka-1                 | [2026-02-14 13:56:54,753] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 13:56:54,754] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:01:54,757] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:01:54,758] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:06:54,758] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:06:54,759] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:11:54,759] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:11:54,759] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:16:54,760] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:16:54,760] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:21:54,761] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:21:54,761] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:26:54,761] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:26:54,762] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:31:54,762] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:31:54,763] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:36:54,763] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:36:54,763] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:41:54,764] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:41:54,764] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:46:54,765] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:46:54,765] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:51:54,765] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:51:54,765] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:56:54,766] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 14:56:54,766] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:01:54,766] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:01:54,766] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:06:54,767] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:06:54,767] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:11:54,767] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:11:54,768] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:16:54,768] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:16:54,768] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:21:54,769] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:21:54,769] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:26:54,770] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:26:54,770] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:31:54,770] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:31:54,771] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:36:54,771] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:36:54,771] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:41:54,772] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:41:54,772] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:46:54,772] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:46:54,772] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:51:54,773] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:51:54,773] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:56:54,774] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 15:56:54,774] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 16:01:54,774] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 16:01:54,774] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 16:06:54,775] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 16:06:54,775] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 16:11:54,775] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 16:11:54,775] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 16:16:54,776] INFO [Controller id=1] Processing automatic preferred replica leader election (kafka.controller.KafkaController)
+kafka-1                 | [2026-02-14 16:16:54,777] TRACE [Controller id=1] Checking need to trigger auto leader balancing (kafka.controller.KafkaController)

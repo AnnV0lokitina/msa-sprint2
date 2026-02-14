@@ -1,0 +1,11 @@
+CONTAINER ID   IMAGE                           COMMAND                  CREATED          STATUS          PORTS                    NAMES
+5e1c1e76a444   task3-booking-subgraph          "docker-entrypoint.s…"   2 minutes ago    Up 2 minutes    0.0.0.0:4001->4001/tcp    task3-booking-subgraph-1
+c5d002b228a9   task3-hotel-subgraph            "docker-entrypoint.s…"   10 minutes ago   Up 10 minutes   0.0.0.0:4002->4002/tcp    task3-hotel-subgraph-1
+ca2e7b6a6eb4   task3-booking-service           "./booking-service"      13 minutes ago   Up 13 minutes   0.0.0.0:9091->9091/tcp     task3-booking-service
+52a0d72f0cc1   task3-apollo-gateway            "docker-entrypoint.s…"   17 minutes ago   Up 17 minutes   0.0.0.0:4005->4000/tcp    task3-apollo-gateway-1
+231039b5dd8f   task3-promocode-subgraph        "docker-entrypoint.s…"   25 minutes ago   Up 25 minutes   0.0.0.0:4003->4003/tcp    task3-promocode-subgraph-1
+eb001a1e9d51   task3-monolith                  "java -jar app.jar"     36 minutes ago   Up 36 minutes   0.0.0.0:8084->8080/tcp    task3-hotelio-monolith
+99f3d9b9c751   confluentinc/cp-kafka:7.2.1     "/etc/confluent/dock…"   2 hours ago      Up 2 hours      0.0.0.0:9092->9092/tcp     task3-kafka-1
+99ed498aa517   postgres:15                     "docker-entrypoint.s…"   2 hours ago      Up 2 hours      0.0.0.0:5433->5432/tcp     task3-booking-db
+c636694602f9   confluentinc/cp-zookeeper:7.2.1 "/etc/confluent/dock…"   2 hours ago      Up 2 hours      0.0.0.0:2181->2181/tcp     task3-zookeeper-1
+801146a04a43   postgres:15                     "docker-entrypoint.s…"   2 hours ago      Up 2 hours      0.0.0.0:5434->5432/tcp     task3-monolith-db

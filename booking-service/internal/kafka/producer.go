@@ -47,12 +47,16 @@ func NewProducer(brokers []string, topic string, log *slog.Logger) (*Producer, e
 
 // PublishBookingCreated отправляет событие BookingCreated (по пользователям, отелям, дням).
 func (p *Producer) PublishBookingCreated(ctx context.Context, b *model.Booking) error {
+	promoCode := ""
+	if b.PromoCode != nil {
+		promoCode = *b.PromoCode
+	}
 	ev := BookingEvent{
 		Type:      EventBookingCreated,
 		ID:        b.ID,
 		UserID:    b.UserID,
 		HotelID:   b.HotelID,
-		PromoCode: b.PromoCode,
+		PromoCode: promoCode,
 		Price:     b.Price,
 		CreatedAt: b.CreatedAt.Format("2006-01-02T15:04:05Z07:00"),
 	}

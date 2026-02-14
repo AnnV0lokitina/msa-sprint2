@@ -56,11 +56,15 @@ func bookingToProto(b *model.Booking) *bookingpb.BookingResponse {
 	if b == nil {
 		return nil
 	}
+	promoCode := ""
+	if b.PromoCode != nil {
+		promoCode = *b.PromoCode
+	}
 	return &bookingpb.BookingResponse{
 		Id:              b.ID,
 		UserId:          b.UserID,
 		HotelId:         b.HotelID,
-		PromoCode:       b.PromoCode,
+		PromoCode:       promoCode,
 		DiscountPercent: b.DiscountPercent,
 		Price:           b.Price,
 		CreatedAt:       b.CreatedAt.Format("2006-01-02T15:04:05Z07:00"),
