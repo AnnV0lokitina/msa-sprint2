@@ -1,25 +1,21 @@
-# Используем официальный минимальный образ Go
-FROM golang:1.21-alpine
+# Образ для booking-service (HTTP сервис с /ping, /health, /ready).
+# Контекст сборки: tasks/task4. Из каталога task4: docker build -f booking-service/Dockerfile .
 
-# TODO: Добавить необходимые пакеты (например, curl)
-# Ожидаемый код:
+FROM node:18-alpine
+
 RUN apk add --no-cache curl
 
-# Устанавливаем рабочую директорию
 WORKDIR /app
 
-# Копируем Go-файл и скрипт проверки DNS
-COPY main.go .
-COPY check-dns.sh .
+COPY booking-service/package.json ./
+RUN npm install
 
-# TODO: Сделать скрипт исполняемым
-# Ожидаемый код:
-RUN chmod +x check-dns.sh
+COPY booking-service/ .
 
-# TODO: Собрать бинарник из main.go
-# Ожидаемый код:
-RUN go build -o booking-service main.go
+ENV PORT=8080
+EXPOSE 8080
 
-# TODO: Задать команду запуска
-# Ожидаемый код:
-CMD ["./booking-service"]
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+  CMD curl -f http://localhost:8080/health || exit 1
+
+CMD ["node", "index.js"]

@@ -1,0 +1,140 @@
+stages:
+  - build
+  - test
+  - deploy
+  - tag
+
+variables:
+  IMAGE_TAG: latest
+  IMAGE_BOOKING_SERVICE: booking-service
+  IMAGE_BOOKING_TEST: booking-test
+  # Каталог task4 относительно корня репо. Для gitlab-ci-local: запуск из task4 (.) или определите TASK4_DIR.
+  TASK4_DIR: "."
+  # Локально/тест: "true" — образы загружаются в Minikube через minikube image load (без Registry).
+  # Боевое окружение: "false" — helm install выполняется на хосте, образы из Registry или уже в кластере; строку с load не выполняем.
+  MINIKUBE_LOAD_ENABLED: "true"
+
+# Локальный тест: образы загружаются в Minikube через scripts/minikube-load.sh.
+# Переключение на боевой режим: удалить одну строку в deploy (вызов minikube-load.sh) или задать MINIKUBE_LOAD_ENABLED=false.
+
+# --- build: docker build для обоих сервисов ---
+build-booking-service:
+  stage: build
+  image: docker:24
+  services:
+    - docker:24-dind
+  variables:
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - cd "${CI_PROJECT_DIR:-.}/${TASK4_DIR}"
+  script:
+    - docker build -f booking-service/Dockerfile -t "${IMAGE_BOOKING_SERVICE}:${IMAGE_TAG}" .
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "gitlab-ci-local"
+      variables:
+        CI_PROJECT_DIR: "."
+    - when: always
+
+build-booking-test:
+  stage: build
+  image: docker:24
+  services:
+    - docker:24-dind
+  variables:
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - cd "${CI_PROJECT_DIR:-.}/${TASK4_DIR}"
+  script:
+    - docker build -f booking-test/Dockerfile -t "${IMAGE_BOOKING_TEST}:${IMAGE_TAG}" .
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "gitlab-ci-local"
+      variables:
+        CI_PROJECT_DIR: "."
+    - when: always
+
+# --- test: docker run, проверка /ping для обоих сервисов ---
+test-booking-service:
+  stage: test
+  image: docker:24
+  services:
+    - docker:24-dind
+  variables:
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - apk add --no-cache curl
+    - cd "${CI_PROJECT_DIR:-.}/${TASK4_DIR}"
+  script:
+    - docker build -f booking-service/Dockerfile -t "${IMAGE_BOOKING_SERVICE}:${IMAGE_TAG}" .
+    - container_id=$(docker run -d -p 8080:8080 "${IMAGE_BOOKING_SERVICE}:${IMAGE_TAG}")
+    - sleep 3
+    - curl -f http://localhost:8080/ping
+    - docker rm -f "$container_id"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "gitlab-ci-local"
+      variables:
+        CI_PROJECT_DIR: "."
+    - when: always
+
+test-booking-test:
+  stage: test
+  image: docker:24
+  services:
+    - docker:24-dind
+  variables:
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - apk add --no-cache curl
+    - cd "${CI_PROJECT_DIR:-.}/${TASK4_DIR}"
+  script:
+    - docker build -f booking-test/Dockerfile -t "${IMAGE_BOOKING_TEST}:${IMAGE_TAG}" .
+    - container_id=$(docker run -d -p 8080:8080 "${IMAGE_BOOKING_TEST}:${IMAGE_TAG}")
+    - sleep 3
+    - curl -f http://localhost:8080/ping
+    - docker rm -f "$container_id"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "gitlab-ci-local"
+      variables:
+        CI_PROJECT_DIR: "."
+    - when: always
+
+# --- deploy: тест — одна строка (minikube load); боевой — только helm. Переключение: удалить строку ниже или MINIKUBE_LOAD_ENABLED=false ---
+deploy:
+  stage: deploy
+  image: docker:24
+  services:
+    - docker:24-dind
+  variables:
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - apk add --no-cache curl
+    - curl -sSLf https://get.helm.sh/helm-v3.14.0-linux-amd64.tar.gz | tar xz -C /tmp && mv /tmp/linux-amd64/helm /usr/local/bin/
+    - cd "${CI_PROJECT_DIR:-.}/${TASK4_DIR}"
+  script:
+    - '[ "${MINIKUBE_LOAD_ENABLED}" = "true" ] && chmod +x scripts/minikube-load.sh && ./scripts/minikube-load.sh'
+    - helm upgrade --install booking-service helm/booking-service --set image.tag="${IMAGE_TAG}"
+    - helm upgrade --install booking-test helm/booking-test --set image.tag="${IMAGE_TAG}"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "gitlab-ci-local"
+      variables:
+        CI_PROJECT_DIR: "."
+    - when: always
+
+# --- tag: создать git-тег с timestamp ---
+tag-release:
+  stage: tag
+  image: alpine:3.19
+  before_script:
+    - apk add --no-cache git
+    - git config user.email "ci@localhost"
+    - git config user.name "CI"
+    - cd "${CI_PROJECT_DIR:-.}/${TASK4_DIR}"
+  script:
+    - ts=$$(date -u +%Y%m%d-%H%M%S)
+    - tag_name="release-$${ts}"
+    - git tag -a "$$tag_name" -m "Release $$tag_name"
+    - echo "Created tag $$tag_name"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "gitlab-ci-local"
+      variables:
+        CI_PROJECT_DIR: "."
+    - when: always

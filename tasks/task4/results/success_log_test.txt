@@ -1,0 +1,57 @@
+=== booking-test: сборка и добавление в Minikube (успешно) ===
+
+--- Docker build (из каталога task4) ---
+
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 553B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:18-alpine
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.81kB done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/node:18-alpine@sha256:8d6421d663b4c28fd3ebc498332f249011d118945588d0a35cb9bc4b8ca09d9e
+#5 resolve docker.io/library/node:18-alpine@sha256:8d6421d663b4c28fd3ebc498332f249011d118945588d0a35cb9bc4b8ca09d9e done
+#5 DONE 0.0s
+
+#6 [3/6] WORKDIR /app
+#6 CACHED
+
+#7 [4/6] COPY booking-test/package.json ./
+#7 CACHED
+
+#8 [2/6] RUN apk add --no-cache curl
+#8 CACHED
+
+#9 [5/6] RUN npm install
+#9 CACHED
+
+#10 [6/6] COPY booking-test/ .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:b08f41ece03f6aa1da1e03852d74ccc2cdf984e7cc5e432dc2fbcf2b7305da8d done
+#11 exporting config sha256:957b09f63bc15c25fe51ce6e087b35820c64333f6793b3407647ae9e69f9a512 done
+#11 exporting attestation manifest sha256:40f3d55b869ea504d29c1c3993ff375705943b3e1e0f6d86260d339d87e870fb done
+#11 exporting manifest list sha256:e8199f58447c9f969c96457dfdbd793c31601a81d95f42f62598b0f062bea310 done
+#11 naming to docker.io/library/booking-test:latest done
+#11 unpacking to docker.io/library/booking-test:latest done
+#11 DONE 0.0s
+
+
+--- Minikube image load ---
+
+minikube image load booking-test:latest
+Exit code: 0 (успешно)
+
+=== Готово ===
