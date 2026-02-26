@@ -1,0 +1,48 @@
+{{- if .Values.istio.enabled }}
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  {{- if and .Values.istio.ingressGateway .Values.istio.ingressGateway.enabled }}
+  gateways:
+    - mesh
+    - {{ .Release.Name }}-gateway
+  {{- end }}
+  hosts:
+    - {{ .Release.Name }}
+    {{- if and .Values.istio.ingressGateway .Values.istio.ingressGateway.enabled }}
+    {{- range .Values.istio.ingressGateway.hosts }}
+    - {{ . | quote }}
+    {{- end }}
+    {{- end }}
+  http:
+    # Фича-флаг: X-Feature-Enabled: true — весь трафик на v2 (дублируется в EnvoyFilter для явной настройки)
+    - name: feature-flag-v2
+      match:
+        - headers:
+            x-feature-enabled:
+              exact: "true"
+      route:
+        - destination:
+            host: {{ .Release.Name }}
+            subset: v2
+          weight: 100
+    - name: canary
+      route:
+        - destination:
+            host: {{ .Release.Name }}
+            subset: v1
+          weight: {{ .Values.istio.canary.weightV1 | default 90 }}
+        - destination:
+            host: {{ .Release.Name }}
+            subset: v2
+          weight: {{ .Values.istio.canary.weightV2 | default 10 }}
+      {{- with .Values.istio.retry }}
+      # Retry: повтор HTTP-запроса при 5xx и сбоях (доп. лимиты retry — в DestinationRule.connectionPool.http.maxRetries)
+      retryPolicy:
+        attempts: {{ .attempts | default 2 }}
+        perTryTimeout: {{ .perTryTimeout | default "2s" }}
+        retryOn: {{ .retryOn | default "5xx,reset,connect-failure" }}
+      {{- end }}
+{{- end }}

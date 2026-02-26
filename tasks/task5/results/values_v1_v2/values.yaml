@@ -1,0 +1,69 @@
+replicaCount: 1
+# Отдельно по версиям (если не задано — используется replicaCount)
+replicaCountV1: 1
+replicaCountV2: 1
+
+image:
+  name: booking-service
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+# Переменные окружения (дополнительные к ENABLE_FEATURE_X)
+env: []
+#  - name: LOG_LEVEL
+#    value: info
+
+resources:
+  requests:
+    memory: "64Mi"
+    cpu: "50m"
+  limits:
+    memory: "256Mi"
+    cpu: "200m"
+
+# Фича-флаг для v1 (только env)
+ENABLE_FEATURE_X: "false"
+# Для v2 фича также включается заголовком X-Feature-Enabled: true; здесь — значение по умолчанию
+ENABLE_FEATURE_X_V2: "false"
+
+# Istio Service Mesh — инъекция sidecar, маршрутизация, fallback
+istio:
+  enabled: true
+  # Ingress Gateway: отключён по умолчанию. Проверка канарейки/фича-флага — через booking-test (check-canary.sh, check-feature-flag.sh).
+  ingressGateway:
+    enabled: false
+    hosts:
+      - localhost
+      - 127.0.0.1
+  # Канареечный релиз: доли трафика v1 / v2 (сумма = 100)
+  canary:
+    weightV1: 90
+    weightV2: 10
+  # Retry (VirtualService): повтор HTTP-запроса при 5xx и сбоях соединения
+  retry:
+    attempts: 2
+    perTryTimeout: 2s
+    retryOn: "5xx,reset,connect-failure"
+  # Circuit Breaking (DestinationRule): лимиты соединений и запросов к upstream
+  connectionPool:
+    tcp:
+      maxConnections: 100
+    http:
+      http1MaxPendingRequests: 50
+      http2MaxRequests: 100
+      maxRequestsPerConnection: 2
+      maxRetries: 3
+  # Circuit Breaking (DestinationRule): outlier detection — исключение нездоровых инстансов
+  outlierDetection:
+    consecutive5xxErrors: 2
+    interval: 30s
+    baseEjectionTime: 30s
+    maxEjectionPercent: 50
+  # Фича-флаг через EnvoyFilter: маршрутизация на v2 при заголовке X-Feature-Enabled: true
+  featureFlagEnvoyFilter:
+    enabled: true

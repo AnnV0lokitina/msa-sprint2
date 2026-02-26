@@ -1,0 +1,31 @@
+{{- if .Values.istio.enabled }}
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  host: {{ .Release.Name }}
+  trafficPolicy:
+    # Circuit Breaking: лимиты соединений и запросов, защита от перегрузки
+    connectionPool:
+      tcp:
+        maxConnections: {{ .Values.istio.connectionPool.tcp.maxConnections | default 100 }}
+      http:
+        http1MaxPendingRequests: {{ .Values.istio.connectionPool.http.http1MaxPendingRequests | default 50 }}
+        http2MaxRequests: {{ .Values.istio.connectionPool.http.http2MaxRequests | default 100 }}
+        maxRequestsPerConnection: {{ .Values.istio.connectionPool.http.maxRequestsPerConnection | default 2 }}
+        maxRetries: {{ .Values.istio.connectionPool.http.maxRetries | default 3 }}
+    # Circuit Breaking: исключение нездоровых инстансов при ошибках
+    outlierDetection:
+      consecutive5xxErrors: {{ .Values.istio.outlierDetection.consecutive5xxErrors | default 2 }}
+      interval: {{ .Values.istio.outlierDetection.interval | default "30s" }}
+      baseEjectionTime: {{ .Values.istio.outlierDetection.baseEjectionTime | default "30s" }}
+      maxEjectionPercent: {{ .Values.istio.outlierDetection.maxEjectionPercent | default 50 }}
+  subsets:
+    - name: v1
+      labels:
+        version: v1
+    - name: v2
+      labels:
+        version: v2
+{{- end }}

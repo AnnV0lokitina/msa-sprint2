@@ -1,0 +1,37 @@
+{{- $ff := index .Values.istio "featureFlagEnvoyFilter" | default dict }}
+{{- if and .Values.istio.enabled ($ff.enabled | default true) }}
+{{- $ns := .Release.Namespace | default "default" }}
+{{- $host := printf "%s.%s.svc.cluster.local" .Release.Name $ns }}
+{{- $clusterV2 := printf "outbound|%d|v2|%s" (.Values.service.port | int) $host }}
+apiVersion: networking.istio.io/v1alpha3
+kind: EnvoyFilter
+metadata:
+  name: {{ .Release.Name }}-feature-flag
+  namespace: {{ $ns }}
+spec:
+  workloadSelector: {}
+  configPatches:
+  # Вставляем маршрут «X-Feature-Enabled: true -> v2» перед маршрутами по умолчанию
+  - applyTo: HTTP_ROUTE
+    match:
+      context: SIDECAR_OUTBOUND
+      routeConfiguration:
+        name: "{{ .Values.service.port }}"
+        vhost:
+          name: "{{ $host }}:{{ .Values.service.port }}"
+          route:
+            match:
+              prefix: "/"
+    patch:
+      operation: INSERT_BEFORE
+      value:
+        name: "feature-flag-x-feature-enabled"
+        match:
+          prefix: "/"
+          headers:
+          - name: "x-feature-enabled"
+            exact_match: "true"
+        route:
+          cluster: "{{ $clusterV2 }}"
+          timeout: "0s"
+{{- end }}
